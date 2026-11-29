@@ -29,6 +29,7 @@ import { bhs } from "./bhs";
 
 import { pswq } from "./pswq";
 import { miniSpin } from "./miniSpin";
+import { ysqr } from "./ysqr";
 
 export const tests: TestConfig[] = [
   phq9,
@@ -61,6 +62,7 @@ export const tests: TestConfig[] = [
   
   pswq,
   miniSpin,
+  ysqr,
 ];
 
 export const testsBySlug: Record<string, TestConfig> = Object.fromEntries(

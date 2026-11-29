@@ -67,6 +67,7 @@ CognitionX — сайт практикующего психолога Дмитр
 - [ISI — бессонница](https://cognitionx.cloud/tools/tests/isi): Insomnia Severity Index, скрининг бессонницы
 - [AUDIT — алкоголь](https://cognitionx.cloud/tools/tests/audit): скрининг употребления алкоголя ВОЗ
 - [ECR-S — привязанность](https://cognitionx.cloud/tools/tests/ecr-r-12): краткая форма Wei et al., 12 вопросов; тревога и избегание без категоризации стилей; валидация русского перевода не подтверждена
+- [YSQ-R — опросник схем Янга](https://cognitionx.cloud/tools/tests/ysq-r): переработанная версия Yalcin et al. (2022), русская адаптация МИСТ; 116 утверждений, 20 схем; средний балл и доля ответов 5–6, критерий «повышена» из шаблона авторов
 - [BFI-10 — Большая пятёрка](https://cognitionx.cloud/tools/tests/bfi-10): краткая Big Five (Rammstedt & John)
 - [DERS-16 — эмоциональная регуляция](https://cognitionx.cloud/tools/tests/ders-16): шкала трудностей регуляции эмоций
 - [WHO-5 — благополучие](https://cognitionx.cloud/tools/tests/who-5): индекс благополучия ВОЗ

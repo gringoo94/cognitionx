@@ -24,6 +24,10 @@ interface TestLayoutProps {
 
 const TestLayout = ({ config }: TestLayoutProps) => {
   const [answers, setAnswers] = useState<number[] | null>(null);
+  const variants = config.questionVariants;
+  const [variantKey, setVariantKey] = useState(variants?.[0]?.key);
+  const activeVariant = variants?.find((v) => v.key === variantKey);
+  const runConfig = activeVariant ? { ...config, questions: activeVariant.questions } : config;
   const resultRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
@@ -158,10 +162,27 @@ const TestLayout = ({ config }: TestLayoutProps) => {
 
         {/* Test or Result */}
         <div ref={resultRef} className="mb-12">
+          {answers === null && variants && variants.length > 1 && (
+            <div className="mb-4 flex flex-wrap items-center gap-2" role="group" aria-label="Формулировки вопросов">
+              <span className="text-sm text-muted-foreground">Формулировки:</span>
+              {variants.map((v) => (
+                <Button
+                  key={v.key}
+                  type="button"
+                  size="sm"
+                  variant={v.key === variantKey ? "default" : "outline"}
+                  aria-pressed={v.key === variantKey}
+                  onClick={() => setVariantKey(v.key)}
+                >
+                  {v.label}
+                </Button>
+              ))}
+            </div>
+          )}
           {answers === null ? (
-            <TestRunner config={config} onComplete={setAnswers} />
+            <TestRunner config={runConfig} onComplete={setAnswers} />
           ) : (
-            <TestResult config={config} answers={answers} onRestart={() => setAnswers(null)} />
+            <TestResult config={runConfig} answers={answers} onRestart={() => setAnswers(null)} />
           )}
         </div>
 

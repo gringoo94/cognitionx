@@ -10,3 +10,4 @@
 - Dimensional questionnaires may set `scoreDisplay: "subscale-means"`; results and PDF use shared subscale means and omit the combined score. Why: independent dimensions must not be presented as a clinically meaningful total.
 - Questionnaire schema uses per-question response scales with the same fallback as the runner. Why: mixed response anchors must match the actual questionnaire.
 - Questionnaire prerender metadata is derived from the same test configs as client metadata; schema review dates require documented per-test editorial timestamps. Why: source/scoring corrections must not leave stale crawler descriptions or unsupported review claims.
+- Questionnaires with gendered wordings use `questionVariants` (same item order and scoring) and `subscaleStatus` for per-scale flags from the authors' scorer. Why: YSQ-R-RU ships male/female forms and an official "elevated" rule that must match on page and PDF.

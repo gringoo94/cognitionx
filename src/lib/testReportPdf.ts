@@ -249,11 +249,17 @@ export const generateTestReportPdf = async ({
     ensureSpace(60);
     autoTable(doc, {
       startY: y,
-      head: [["Подшкала", showMeans ? "Средний балл" : "Балл", "Максимум"]],
+      head: [[
+        "Подшкала",
+        showMeans ? "Средний балл" : "Балл",
+        "Максимум",
+        ...(config.subscaleStatus ? ["Статус"] : []),
+      ]],
       body: config.subscales.map((sub) => {
         if (showMeans) {
           const mean = subscaleMeanResult(config, answers, sub.items);
-          return [sub.name, mean.score.toFixed(2), String(mean.max)];
+          const status = config.subscaleStatus?.(answers, sub.items);
+          return [sub.name, mean.score.toFixed(2), String(mean.max), ...(status ? [status.label] : [])];
         }
         const subScore = subscaleScore(config, answers, sub.items);
         const subMax = subscaleMaxScore(config, sub.items);

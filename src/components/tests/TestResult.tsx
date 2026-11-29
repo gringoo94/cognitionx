@@ -147,6 +147,7 @@ const TestResult = ({ config, answers, onRestart }: TestResultProps) => {
           <div className="space-y-3">
             {config.subscales.map((sub) => {
               const mean = showMeans ? subscaleMeanResult(config, answers, sub.items) : null;
+              const status = config.subscaleStatus?.(answers, sub.items);
               const subScore = mean?.score ?? subscaleScore(config, answers, sub.items);
               const subMax = mean?.max ?? subscaleMaxScore(config, sub.items);
               const subMin = mean?.min ?? subscaleMinScore(config, sub.items);
@@ -157,8 +158,22 @@ const TestResult = ({ config, answers, onRestart }: TestResultProps) => {
               );
               return (
                 <div key={sub.key}>
-                  <div className="flex items-center justify-between text-xs mb-1.5">
-                    <span className="text-foreground">{sub.name}</span>
+                  <div className="flex items-center justify-between gap-3 text-xs mb-1.5">
+                    <span className="text-foreground">
+                      {sub.name}
+                      {status && (
+                        <span
+                          className={cn(
+                            "ml-2 inline-block rounded-full px-2 py-0.5 text-[11px]",
+                            status.elevated
+                              ? "bg-primary/15 text-primary font-medium"
+                              : "bg-muted text-muted-foreground",
+                          )}
+                        >
+                          {status.label}
+                        </span>
+                      )}
+                    </span>
                     <span className="text-muted-foreground">
                       {showMeans ? subScore.toFixed(2) : subScore} из {subMax}
                     </span>

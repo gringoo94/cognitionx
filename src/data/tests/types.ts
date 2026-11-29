@@ -65,6 +65,10 @@ export interface TestConfig {
   perQuestionScale?: (LikertOption[] | null)[];
   /** Question texts in display order */
   questions: string[];
+  /** Alternative wordings of the same items (e.g. grammatical gender); scoring is identical */
+  questionVariants?: { key: string; label: string; questions: string[] }[];
+  /** Optional per-subscale status shown next to its score (e.g. "elevated") */
+  subscaleStatus?: (answers: number[], items: number[]) => { label: string; elevated: boolean };
   /** 1-based question numbers that should be reverse-scored */
   reverseItems?: number[];
   /** Optional sub-scales rendered in result */
