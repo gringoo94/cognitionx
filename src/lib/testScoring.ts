@@ -74,3 +74,17 @@ export const subscaleMeanResult = (
     max: subscaleMaxScore(config, items) / items.length,
   };
 };
+
+/** Configuration-derived count and bounds for the dimensional PDF summary. */
+export const subscaleMeanSummary = (
+  config: TestConfig,
+): { count: number; min: number; max: number } | null => {
+  const subscales = config.subscales?.filter((sub) => sub.items.length > 0);
+  if (!subscales?.length) return null;
+  const bounds = subscales.map((sub) => subscaleMeanResult(config, [], sub.items));
+  return {
+    count: subscales.length,
+    min: Math.min(...bounds.map((bound) => bound.min)),
+    max: Math.max(...bounds.map((bound) => bound.max)),
+  };
+};

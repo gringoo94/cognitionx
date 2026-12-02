@@ -9,6 +9,7 @@ import {
   subscaleScore,
   subscaleMaxScore,
   subscaleMeanResult,
+  subscaleMeanSummary,
 } from "@/lib/testScoring";
 
 let fontsPromise: Promise<{ regular: string; bold: string }> | null = null;
@@ -125,6 +126,7 @@ export const generateTestReportPdf = async ({
   const now = new Date();
   const result = config.scoring(answers);
   const showMeans = config.scoreDisplay === "subscale-means";
+  const meanSummary = showMeans ? subscaleMeanSummary(config) : null;
   const safeMax = result.maxScore > 0 ? result.maxScore : 1;
   const pct = Math.max(
     0,
@@ -198,7 +200,11 @@ export const generateTestReportPdf = async ({
   doc.setFontSize(11);
   doc.setTextColor(80, 80, 80);
   doc.text(
-    showMeans ? "Два средних балла от 1 до 7; общий балл не интерпретируется." : `${result.score} из ${result.maxScore} баллов · ${pct}%`,
+    showMeans
+      ? meanSummary
+        ? `Подшкал: ${meanSummary.count} · средние от ${meanSummary.min} до ${meanSummary.max} · без общего балла.`
+        : "Средние баллы по подшкалам; общий балл не интерпретируется."
+      : `${result.score} из ${result.maxScore} баллов · ${pct}%`,
     margin + 14,
     labelY + 2,
   );
