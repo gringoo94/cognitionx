@@ -148,11 +148,11 @@ Disallow: /
 
 # --- Sitemap и LLM-индексы ---
 Sitemap: https://cognitionx.cloud/sitemap.xml
-# sitemap.xml: 194 URL
+# sitemap.xml: 195 URL
 
 # Каталоги для ИИ-агентов (llmstxt.org):
 #   /llms.txt — структура сайта и все страницы
-#   /llms-full.txt — полные тексты статей блога (101)
+#   /llms-full.txt — полные тексты статей блога (102)
 #   /llms-geo.txt — полные тексты гео-страниц (31)
 Allow: /llms.txt
 Allow: /llms-full.txt

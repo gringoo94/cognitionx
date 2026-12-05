@@ -1,5 +1,7 @@
 # Roadmap
 
+- [x] Add cognitive-distortions article with 11 worked examples, cautious FAQ, professional references and verified internal links. Desktop/mobile reading, canonical and four destination flows checked; 4 existing blog SEO tests pass, build OK; sitemap has 195 unique URLs and LLM catalogues include the article. Publication not requested.
+
 - [x] Synchronize public UK/Moldovan contacts with the live Google profile; correct contact/homepage online-only schema. Three contact tests and desktop/mobile UI/schema checks pass; changes not published.
 - [ ] Google Maps entity links, storefront address and review CTA: held because the Google listing still advertises in-person services and a storefront, while the practice is online-only and ineligible for Business Profile. Do not reinforce this mismatch on the site.
 
