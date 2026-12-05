@@ -11,3 +11,4 @@
 - Questionnaire schema uses per-question response scales with the same fallback as the runner. Why: mixed response anchors must match the actual questionnaire.
 - Questionnaire prerender metadata is derived from the same test configs as client metadata; schema review dates require documented per-test editorial timestamps. Why: source/scoring corrections must not leave stale crawler descriptions or unsupported review claims.
 - Questionnaires with gendered wordings use `questionVariants` (same item order and scoring) and `subscaleStatus` for per-scale flags from the authors' scorer. Why: YSQ-R-RU ships male/female forms and an official "elevated" rule that must match on page and PDF.
+- Visible contact links and page JSON-LD consume shared public contacts from `businessContacts`; the static HTML fallback must match them. Why: independent phone copies drift across pages and search data.

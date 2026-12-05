@@ -1,5 +1,6 @@
 import { Mail, Send, Phone, Instagram, Linkedin, ChevronDown } from "lucide-react";
 import { Link } from "react-router-dom";
+import { BUSINESS_CONTACTS } from "@/lib/businessContacts";
 
 const problemLinks = [
   { label: "Депрессия", href: "/depression" },
@@ -16,7 +17,6 @@ const methodLinks = [
   { label: "КПТ", href: "/cbt-therapy" },
   { label: "Схема-терапия", href: "/schema-therapy" },
   { label: "Онлайн-терапия", href: "/online-therapy" },
-  { label: "Очная терапия в Кишинёве", href: "/in-person-therapy" },
 ];
 
 type GeoGroup = {
@@ -74,7 +74,8 @@ const rowCls = "flex flex-wrap gap-x-3 gap-y-1 text-sm text-muted-foreground";
 
 const contacts = [
   { href: "https://t.me/gringoo94", label: "Telegram", Icon: Send },
-  { href: "https://wa.me/447599880865", label: "WhatsApp", Icon: Phone },
+  { href: BUSINESS_CONTACTS.uk.whatsapp, label: `WhatsApp ${BUSINESS_CONTACTS.uk.display}`, Icon: Phone },
+  { href: BUSINESS_CONTACTS.moldova.href, label: `Телефон в Молдове ${BUSINESS_CONTACTS.moldova.display}`, Icon: Phone },
   { href: "https://www.instagram.com/gringo.journal", label: "Instagram", Icon: Instagram },
   { href: "mailto:digitalgringoo@gmail.com", label: "Email", Icon: Mail },
   { href: "https://www.linkedin.com/in/dmitrii-iatco/", label: "LinkedIn", Icon: Linkedin },
@@ -100,6 +101,12 @@ const Footer = () => (
             </a>
           ))}
         </div>
+      </div>
+
+      <div className="mb-6 flex flex-wrap gap-x-6 gap-y-2 text-sm text-muted-foreground">
+        <a href={BUSINESS_CONTACTS.moldova.href} className={linkCls}>Молдова: {BUSINESS_CONTACTS.moldova.display}</a>
+        <a href={BUSINESS_CONTACTS.uk.whatsapp} target="_blank" rel="noopener noreferrer" className={linkCls}>WhatsApp: {BUSINESS_CONTACTS.uk.display}</a>
+        <span>Консультации только онлайн</span>
       </div>
 
       <div className="grid grid-cols-2 md:grid-cols-4 gap-x-6 gap-y-5">

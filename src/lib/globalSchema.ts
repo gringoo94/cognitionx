@@ -2,6 +2,8 @@
 // Provides Person (the practitioner), Organization (the brand), and
 // WebSite (with SearchAction for Google sitelinks search box).
 
+import { BUSINESS_CONTACTS, businessContactPoints } from "./businessContacts";
+
 export const SITE_URL = "https://cognitionx.cloud";
 
 const SAME_AS = [
@@ -24,7 +26,7 @@ export const personSchema = {
   mainEntityOfPage: { "@id": `${SITE_URL}/about#profile` },
   image: `${SITE_URL}/og-default.webp`,
   email: "digitalgringoo@gmail.com",
-  telephone: "+447599880865",
+  telephone: [BUSINESS_CONTACTS.moldova.telephone, BUSINESS_CONTACTS.uk.telephone],
   knowsLanguage: ["ru", "ro", "en"],
   knowsAbout: [
     "Когнитивно-поведенческая терапия",
@@ -83,6 +85,8 @@ export const organizationSchema = {
   image: `${SITE_URL}/og-default.webp`,
   email: "digitalgringoo@gmail.com",
   founder: { "@id": `${SITE_URL}/#person` },
+  telephone: BUSINESS_CONTACTS.moldova.telephone,
+  contactPoint: businessContactPoints,
   sameAs: SAME_AS,
 };
 

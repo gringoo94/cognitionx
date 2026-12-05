@@ -13,6 +13,7 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { trackLead } from "@/lib/metaPixel";
 import { trackCta } from "@/lib/trackCta";
+import { BUSINESS_CONTACTS, businessContactPoints } from "@/lib/businessContacts";
 
 const contactSchema = z.object({
   name: z.string().trim().min(2, { message: "Укажите имя (минимум 2 символа)" }).max(100),
@@ -30,17 +31,17 @@ const fade = (delay = 0) => ({
 
 const serviceSchema = {
   "@context": "https://schema.org",
-  "@type": "ProfessionalService",
+  "@type": "Service",
   name: "Психолог Дмитрий Яцко",
   url: "https://cognitionx.cloud",
-  description: "Когнитивно-поведенческая и схема-терапия онлайн и очно. Депрессия, тревога, панические атаки, выгорание.",
+  description: "Когнитивно-поведенческая и схема-терапия только онлайн. Депрессия, тревога, панические атаки, выгорание.",
   areaServed: ["Кишинёв", "Молдова", "Онлайн"],
   serviceType: "Психологическая консультация",
-  provider: { "@type": "Person", name: "Дмитрий Яцко" },
-  contactPoint: {
-    "@type": "ContactPoint",
-    contactType: "customer service",
-    availableLanguage: ["Russian", "Romanian"],
+  provider: { "@id": "https://cognitionx.cloud/#person" },
+  availableChannel: {
+    "@type": "ServiceChannel",
+    serviceUrl: "https://cognitionx.cloud/booking",
+    servicePhone: businessContactPoints,
   },
 };
 
@@ -113,7 +114,7 @@ const ContactPage = () => {
     <div className="min-h-screen bg-background text-foreground">
       <SEOHead
         title="Контакты — психолог Дмитрий Яцко | Запись"
-        description="Запись к психологу: онлайн и очно. Консультация 50 минут — 45 €. Telegram, WhatsApp, форма записи."
+        description="Запись к психологу онлайн. Консультация 50 минут — 45 €. Телефон в Молдове +373 785 61 081, WhatsApp +44 7599 880865, Telegram."
         path="/contact"
         schema={[serviceSchema, breadcrumbSchema]}
       />
@@ -131,7 +132,7 @@ const ContactPage = () => {
         </motion.h1>
 
         <motion.p {...fade(0.1)} className="mt-4 text-muted-foreground leading-relaxed">
-          Выберите удобный способ связи или заполните форму — я свяжусь с вами в течение дня.
+          Консультации проходят только онлайн. Выберите удобный способ связи или заполните форму — я свяжусь с вами.
         </motion.p>
 
         {/* Contact methods */}
@@ -165,7 +166,7 @@ const ContactPage = () => {
           </a>
 
           <a
-            href="https://wa.me/447599880865"
+            href={BUSINESS_CONTACTS.uk.whatsapp}
             target="_blank"
             rel="noopener noreferrer"
             className="rounded-xl border border-border bg-card p-6 hover:border-primary/30 transition-all hover:shadow-lg group flex items-center gap-4"
@@ -175,7 +176,20 @@ const ContactPage = () => {
             </div>
             <div>
               <h3 className="font-semibold text-sm group-hover:text-primary transition-colors">WhatsApp</h3>
-              <p className="text-xs text-muted-foreground mt-0.5">+44 7599 880865</p>
+              <p className="text-xs text-muted-foreground mt-0.5">{BUSINESS_CONTACTS.uk.display}</p>
+            </div>
+          </a>
+
+          <a
+            href={BUSINESS_CONTACTS.moldova.href}
+            className="rounded-xl border border-border bg-card p-6 hover:border-primary/30 transition-all hover:shadow-lg group flex items-center gap-4"
+          >
+            <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center shrink-0">
+              <Phone className="w-5 h-5 text-primary" />
+            </div>
+            <div>
+              <h3 className="font-semibold text-sm group-hover:text-primary transition-colors">Телефон · Молдова</h3>
+              <p className="text-xs text-muted-foreground mt-0.5">{BUSINESS_CONTACTS.moldova.display}</p>
             </div>
           </a>
 

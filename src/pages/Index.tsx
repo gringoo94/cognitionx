@@ -5,6 +5,7 @@ import TelegramCTA from "@/components/TelegramCTA";
 import SEOHead from "@/components/SEOHead";
 import LazySection from "@/components/LazySection";
 import { testimonialsSchema, homeFaqSchema } from "@/data/homeSchemas";
+import { BUSINESS_CONTACTS, businessContactPoints } from "@/lib/businessContacts";
 
 // Below-the-fold sections are code-split and mounted only when they approach
 // the viewport → smaller initial bundle, less main-thread work, lower TBT.
@@ -24,15 +25,13 @@ const HomeBookingOffer = lazy(() => import("@/components/HomeBookingOffer"));
 const Footer = lazy(() => import("@/components/Footer"));
 
 
-// MedicalBusiness — более специфичная разметка для health-вертикали,
-// чем общий ProfessionalService. Google и AI-краулеры используют
-// medicalSpecialty и availableService для классификации практики.
+// Online practice: no public office, map pin or unconfirmed opening hours.
 const medicalBusinessSchema = {
   "@context": "https://schema.org",
-  "@type": ["MedicalBusiness", "LocalBusiness", "ProfessionalService"],
+  "@type": "OnlineBusiness",
   "@id": "https://cognitionx.cloud/#medicalbusiness",
   name: "CognitionX — Психолог Дмитрий Яцко",
-  alternateName: "Кабинет КПТ и схема-терапии Дмитрия Яцко",
+  alternateName: "Онлайн-практика КПТ и схема-терапии Дмитрия Яцко",
   url: "https://cognitionx.cloud",
   image: "https://cognitionx.cloud/og-default.webp",
   logo: "https://cognitionx.cloud/favicon.png",
@@ -40,33 +39,8 @@ const medicalBusinessSchema = {
     "Онлайн-практика психолога Дмитрия Яцко: когнитивно-поведенческая и схема-терапия. Депрессия, тревога, панические атаки, выгорание, низкая самооценка, созависимость.",
   priceRange: "€€",
   email: "digitalgringoo@gmail.com",
-  telephone: "+447599880865",
-  address: {
-    "@type": "PostalAddress",
-    addressLocality: "Кишинёв",
-    addressRegion: "Chișinău",
-    addressCountry: "MD",
-  },
-  geo: {
-    "@type": "GeoCoordinates",
-    latitude: 47.0105,
-    longitude: 28.8638,
-  },
-  hasMap: "https://www.google.com/maps/place/Chișinău",
-  openingHoursSpecification: [
-    {
-      "@type": "OpeningHoursSpecification",
-      dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
-      opens: "09:00",
-      closes: "20:00",
-    },
-    {
-      "@type": "OpeningHoursSpecification",
-      dayOfWeek: ["Saturday"],
-      opens: "10:00",
-      closes: "15:00",
-    },
-  ],
+  telephone: BUSINESS_CONTACTS.moldova.telephone,
+  contactPoint: businessContactPoints,
   currenciesAccepted: "EUR, MDL, USD",
   paymentAccepted: "Bank transfer, Card, Crypto",
   medicalSpecialty: ["Psychiatric", "Psychological"],

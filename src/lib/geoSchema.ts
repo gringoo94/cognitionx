@@ -2,6 +2,8 @@
 // Ensures the same shape & validation rules everywhere so we don't
 // drift into Rich Results errors per page.
 
+import { BUSINESS_CONTACTS, businessContactPoints } from "./businessContacts";
+
 export interface FaqItem {
   question: string;
   answer: string;
@@ -59,7 +61,8 @@ export function buildGeoBusinessSchema(input: GeoSchemaInput) {
     url: input.url,
     image: `${SITE_URL}/og-default.webp`,
     email: "digitalgringoo@gmail.com",
-    telephone: "+447599880865",
+    telephone: BUSINESS_CONTACTS.moldova.telephone,
+    contactPoint: businessContactPoints,
     parentOrganization: { "@id": ORG_ID },
     founder: { "@id": PERSON_ID },
     employee: { "@id": PERSON_ID },
