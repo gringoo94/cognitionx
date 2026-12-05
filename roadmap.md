@@ -1,5 +1,7 @@
 # Roadmap
 
+- [x] Complete reciprocal links between the cognitive-distortions overview and the three existing related articles; two existing links preserved, four added. Distinguish emotional reasoning from emotional learning. All three browser round trips and four blog SEO tests pass; build OK. Not published.
+
 - [x] Add cognitive-distortions article with 11 worked examples, cautious FAQ, professional references and verified internal links. Desktop/mobile reading, canonical and four destination flows checked; 4 existing blog SEO tests pass, build OK; sitemap has 195 unique URLs and LLM catalogues include the article. Publication not requested.
 
 - [x] Synchronize public UK/Moldovan contacts with the live Google profile; correct contact/homepage online-only schema. Three contact tests and desktop/mobile UI/schema checks pass; changes not published.
