@@ -1,5 +1,7 @@
 # Roadmap
 
+- [x] Add nine contextual sibling links in five cognitive-distortions articles without duplicate publications; seven reciprocal reading paths pass on desktop/mobile, new paragraphs visually checked, no page errors or page-wide overflow. Four blog SEO tests pass; catalogues refreshed (111 posts), build OK. Not published.
+
 - [x] Complete the cognitive-distortions overview as the series hub: all 11 table entries link to detailed articles; four scenario-based reading choices distinguish related conclusions. All 11 article roundtrips pass on desktop and mobile, no page errors or page-wide overflow; screenshots checked (mobile table retains its existing horizontal scroll). Four blog SEO tests pass; catalogues refreshed, 111 posts, build OK. Not published.
 
 - [x] Expand the existing labelling article without a duplicate: four everyday situations, a worked CBT record, cluster/ABC/ATQ/paid-booking links and verified CCI reference; retain safety caveats and make the continuum about behaviour rather than human worth. Four blog SEO tests pass; desktop/mobile reading, six FAQ answers and schema, canonical, no overflow or page errors, overview roundtrip and four other destination flows verified. Catalogues refreshed: 204 URLs, 111 posts; build OK. Not published.
