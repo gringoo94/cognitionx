@@ -1,5 +1,7 @@
 # Roadmap
 
+- [x] Add an article on discounting the positive with four everyday examples, a balanced CBT exercise, verified CCI references and reciprocal overview links. Four blog SEO tests and desktop/mobile overview round trip, ABC, CIPS, mind-reading, black-and-white thinking and paid booking links pass; one H1, canonical, five FAQ answers and no page errors verified. Search catalogues refreshed: 199 URLs, 106 posts. Build OK; not published. Existing preview ref/CSP warnings remain outside this content task.
+
 - [x] Add a mind-reading article with four everyday examples, a safe CBT hypothesis-checking exercise, verified CCI references and reciprocal overview links. Four blog SEO tests and desktop/mobile reading, overview round trip, ABC, labels, emotional-learning and booking navigation checks pass; five FAQ answers and canonical verified, no page errors, build OK. Search catalogues refreshed: 198 URLs, 105 posts. Not published.
 
 - [x] Add a black-and-white thinking article with four everyday examples, a safe CBT continuum exercise, CCI references and reciprocal overview links. Four blog SEO tests and desktop/mobile reading, overview, ABC, FMPS, catastrophising and booking navigation checks pass; build OK. Search catalogues refreshed: 197 URLs, 104 posts. Not published. Existing preview console warnings about refs and blocked Cloud requests remain outside this content task; no page errors in the completed browser flow.
