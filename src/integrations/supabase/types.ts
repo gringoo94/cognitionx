@@ -16,7 +16,7 @@ export type Database = {
     Tables: {
       blog_posts: {
         Row: {
-          content: Json
+          content: NonNullable<Json>
           created_at: string
           date: string
           description: string
@@ -28,8 +28,9 @@ export type Database = {
           title: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
-          content?: Json
+          content?: NonNullable<Json>
           created_at?: string
           date?: string
           description?: string
@@ -42,7 +43,7 @@ export type Database = {
           updated_at?: string
         }
         Update: {
-          content?: Json
+          content?: NonNullable<Json>
           created_at?: string
           date?: string
           description?: string
@@ -63,6 +64,7 @@ export type Database = {
           id: string
           source: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -86,6 +88,7 @@ export type Database = {
           messenger: string | null
           name: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -114,6 +117,7 @@ export type Database = {
           referrer: string | null
           user_agent: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -148,6 +152,7 @@ export type Database = {
           user_canonical: string | null
           verdict: string | null
         }
+        ComputedFields: never
         Insert: {
           checked_at?: string
           coverage_state?: string | null
@@ -176,6 +181,92 @@ export type Database = {
         }
         Relationships: []
       }
+      indexnow_submissions: {
+        Row: {
+          added: number
+          attempts: number
+          created_at: string
+          dry_run: boolean
+          error: string | null
+          http_status: number | null
+          id: string
+          mode: string
+          removed: number
+          success: boolean
+          trigger: string
+          unchanged: number
+          updated: number
+          urls: NonNullable<Json>
+          urls_count: number
+        }
+        ComputedFields: never
+        Insert: {
+          added?: number
+          attempts?: number
+          created_at?: string
+          dry_run?: boolean
+          error?: string | null
+          http_status?: number | null
+          id?: string
+          mode?: string
+          removed?: number
+          success?: boolean
+          trigger?: string
+          unchanged?: number
+          updated?: number
+          urls?: NonNullable<Json>
+          urls_count?: number
+        }
+        Update: {
+          added?: number
+          attempts?: number
+          created_at?: string
+          dry_run?: boolean
+          error?: string | null
+          http_status?: number | null
+          id?: string
+          mode?: string
+          removed?: number
+          success?: boolean
+          trigger?: string
+          unchanged?: number
+          updated?: number
+          urls?: NonNullable<Json>
+          urls_count?: number
+        }
+        Relationships: []
+      }
+      indexnow_urls: {
+        Row: {
+          content_hash: string
+          first_seen_at: string
+          kind: string
+          last_submitted_at: string | null
+          status: string
+          updated_at: string
+          url: string
+        }
+        ComputedFields: never
+        Insert: {
+          content_hash: string
+          first_seen_at?: string
+          kind?: string
+          last_submitted_at?: string | null
+          status?: string
+          updated_at?: string
+          url: string
+        }
+        Update: {
+          content_hash?: string
+          first_seen_at?: string
+          kind?: string
+          last_submitted_at?: string | null
+          status?: string
+          updated_at?: string
+          url?: string
+        }
+        Relationships: []
+      }
       page_views: {
         Row: {
           created_at: string
@@ -184,6 +275,7 @@ export type Database = {
           referrer: string | null
           user_agent: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -206,6 +298,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           role: Database["public"]["Enums"]["app_role"]

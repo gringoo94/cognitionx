@@ -1,5 +1,9 @@
 # Roadmap
 
+- [x] IndexNow: key file, build manifest (204 pages, 31 redirects, identical across two builds), `indexnow-sync` function with dry-run/full modes, retries, logging, mass-removal guard, daily 04:30 UTC schedule. Nine unit tests pass; unauthenticated calls return 401. Not published.
+- [ ] After publishing: confirm key file and manifest are live, then check the first run in `indexnow_submissions` (expected: all 235 URLs accepted, 200/202). Live submission is unverified until then.
+- [ ] Hosting limitation found in audit: unknown URLs and legacy redirects answer HTTP 200 (homepage fallback / meta-refresh page), not 404/301/410; `public/_redirects` is ignored by hosting and does not override prerendered pages.
+
 - [x] Connect ABC analysis back to the cognitive-distortions overview and four relevant worked articles; exercise and safety boundaries preserved. All five reciprocal reading paths and a completed five-step ABC record pass on desktop/mobile, no page errors or overflow; four blog SEO tests pass, build OK. Not published.
 
 - [x] Add nine contextual sibling links in five cognitive-distortions articles without duplicate publications; seven reciprocal reading paths pass on desktop/mobile, new paragraphs visually checked, no page errors or page-wide overflow. Four blog SEO tests pass; catalogues refreshed (111 posts), build OK. Not published.
