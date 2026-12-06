@@ -1,5 +1,7 @@
 # Roadmap
 
+- [x] Add a mind-reading article with four everyday examples, a safe CBT hypothesis-checking exercise, verified CCI references and reciprocal overview links. Four blog SEO tests and desktop/mobile reading, overview round trip, ABC, labels, emotional-learning and booking navigation checks pass; five FAQ answers and canonical verified, no page errors, build OK. Search catalogues refreshed: 198 URLs, 105 posts. Not published.
+
 - [x] Add a black-and-white thinking article with four everyday examples, a safe CBT continuum exercise, CCI references and reciprocal overview links. Four blog SEO tests and desktop/mobile reading, overview, ABC, FMPS, catastrophising and booking navigation checks pass; build OK. Search catalogues refreshed: 197 URLs, 104 posts. Not published. Existing preview console warnings about refs and blocked Cloud requests remain outside this content task; no page errors in the completed browser flow.
 
 - [x] Add catastrophising article with everyday examples, a worked CBT exercise, CCI references and reciprocal overview links. Semrush Moldova: 40 searches/month, difficulty 15/100 (not a ranking guarantee). Four blog SEO tests and desktop/mobile overview, ABC, GAD-7 and booking navigation checks pass; build OK. Search catalogues: 196 URLs and 103 blog posts. Not published.
