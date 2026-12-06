@@ -22,3 +22,16 @@ describe("blog SEO rules", () => {
     expect(relatedFromClusters("trevoga-bez-prichiny")).toContain("kak-izbavitsya-ot-trevogi");
   });
 });
+
+describe("search titles", () => {
+  it("keeps every blog search title within 65 characters without changing the visible heading", async () => {
+    const { blogPosts } = await import("@/data/blogPosts");
+    const tooLong = blogPosts
+      .filter((p) => (p.seoTitle || p.title).length > 65)
+      .map((p) => `${p.slug} (${(p.seoTitle || p.title).length})`);
+    expect(tooLong).toEqual([]);
+    const dolzhen = blogPosts.find((p) => p.slug === "lovushka-dolzhen");
+    expect(dolzhen?.seoTitle).toBe("Мысли «я должен»: как долженствование вызывает вину и тревогу");
+    expect(dolzhen?.title).toBe("Мысли «я должен»: как долженствование вызывает вину и тревогу и что с этим делать");
+  });
+});

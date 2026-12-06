@@ -266,8 +266,8 @@ const TestsHub = () => {
   return (
     <div className="min-h-screen bg-background text-foreground">
       <SEOHead
-        title="Психологические тесты онлайн бесплатно — около 30 шкал с расшифровкой"
-        description="Бесплатные психологические тесты онлайн: PHQ-9, BDI-II, BAI, BHS (шкалы Бека), GAD-7, PCL-5, ISI, ECR-S, Большая пятёрка (BFI-10), WHO-5 и другие опросники для самонаблюдения."
+        title="Психологические тесты онлайн бесплатно с расшифровкой"
+        description="Бесплатные психологические тесты онлайн: PHQ-9, BDI-II, BAI, GAD-7, PCL-5, ISI, ECR-S, WHO-5 и другие опросники для самонаблюдения с расшифровкой."
         path="/tools/tests"
         schema={[itemListSchema]}
         breadcrumbs={[

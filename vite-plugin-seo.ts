@@ -207,7 +207,7 @@ export function seoPlugin(): Plugin {
           const post = blogPostsBySlug.get(blogSlugMatch[1]);
           if (post) {
             if (post.title && post.title !== effTitle) overrideCount++;
-            effTitle = post.title;
+            effTitle = post.seoTitle || post.title;
             effDescription = post.description || post.title;
             effOgType = "article";
           }

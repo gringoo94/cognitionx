@@ -1,5 +1,7 @@
 # Roadmap
 
+- [x] Search titles: 39 blog posts got a shorter `seoTitle` (visible H1 unchanged), /tools and /tools/tests titles and 13 descriptions shortened. All 204 indexable pages now have titles ≤ 65 and descriptions ≤ 165 characters; prerender check, title-length test and browser check pass. /blog/5-kpt-uprazhnenij content and in-person mentions untouched by user decision (2026-12-06). Not published.
+
 - [x] IndexNow: key file, build manifest (204 pages, 31 redirects, identical across two builds), `indexnow-sync` function with dry-run/full modes, retries, logging, mass-removal guard, daily 04:30 UTC schedule. Nine unit tests pass; unauthenticated calls return 401. Not published.
 - [ ] After publishing: confirm key file and manifest are live, then check the first run in `indexnow_submissions` (expected: all 235 URLs accepted, 200/202). Live submission is unverified until then.
 - [ ] Hosting limitation found in audit: unknown URLs and legacy redirects answer HTTP 200 (homepage fallback / meta-refresh page), not 404/301/410; `public/_redirects` is ignored by hosting and does not override prerendered pages.

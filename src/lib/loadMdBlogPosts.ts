@@ -130,6 +130,7 @@ export const mdBlogPosts: BlogPost[] = Object.entries(files)
       id: slug,
       slug,
       title: data.title as string,
+      ...(typeof data.seoTitle === "string" && data.seoTitle.trim() ? { seoTitle: data.seoTitle.trim() } : {}),
       description: (data.description as string) || "",
       image: (data.cover ?? data.image) as string,
       date: data.date as string,

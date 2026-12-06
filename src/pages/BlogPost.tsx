@@ -150,7 +150,7 @@ const BlogPost = () => {
   return (
     <div className="min-h-screen bg-background text-foreground">
       <SEOHead
-        title={`${post.title} | Психолог Дмитрий Яцко`}
+        title={post.seoTitle || `${post.title} | Психолог Дмитрий Яцко`}
         description={post.description}
         path={`/blog/${post.slug}`}
         ogImage={post.image}
