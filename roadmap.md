@@ -1,5 +1,7 @@
 # Roadmap
 
+- [x] Add a personalisation article with four everyday examples, a proportionate-responsibility CBT exercise, verified CCI sources and reciprocal overview links. Four blog SEO tests pass; desktop/mobile overview roundtrip and seven destination links checked across split browser runs, one H1, canonical, five FAQ answers and no page errors verified. Search catalogues: 202 unique URLs, 109 posts. Build OK; not published.
+
 - [x] Add an overgeneralisation article with four everyday examples, a bounded CBT evidence-checking exercise, verified CCI sources and reciprocal overview links. Four blog SEO tests pass; desktop eight destination links, overview roundtrip, canonical, five FAQ answers and no page errors verified. Mobile reading, overview roundtrip, ABC and paid booking checked; full repeated mobile destination run interrupted by browser-driver timeout. Catalogues refreshed: 201 URLs, 108 posts. Build OK; not published.
 
 - [x] Add a fortune-telling article with four everyday examples, a safe CBT prediction-checking exercise, verified CCI references and reciprocal overview links. Four blog SEO tests and desktop/mobile overview round trip, ABC, GAD-7, catastrophising, mind-reading, emotional-learning and paid booking links pass; one H1, canonical, five FAQ answers, no horizontal overflow and no page errors verified. Search catalogues refreshed: 200 URLs, 107 posts. Build OK; not published.
