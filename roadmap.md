@@ -1,5 +1,7 @@
 # Roadmap
 
+- [x] Add a dedicated emotional-reasoning article with four everyday examples, a feelings-versus-conclusions CBT exercise and verified CCI references; reciprocal links with the overview and emotional-learning article. Four blog SEO tests pass; desktop/mobile two roundtrips and six destination flows, one H1, canonical, five FAQ answers, no overflow or page errors verified. Catalogues refreshed: 204 unique URLs, 111 posts. Build OK; not published.
+
 - [x] Add a negative-filter article with four everyday examples, a balanced-evidence CBT exercise, verified CCI sources and reciprocal overview links. Four blog SEO tests pass; desktop/mobile reading, overview roundtrip and eight destination clicks verified, one H1, canonical, five FAQ answers, no overflow or page errors. Catalogues refreshed: 203 unique URLs, 110 posts. Build OK; not published.
 
 - [x] Add a personalisation article with four everyday examples, a proportionate-responsibility CBT exercise, verified CCI sources and reciprocal overview links. Four blog SEO tests pass; desktop/mobile overview roundtrip and seven destination links checked across split browser runs, one H1, canonical, five FAQ answers and no page errors verified. Search catalogues: 202 unique URLs, 109 posts. Build OK; not published.
