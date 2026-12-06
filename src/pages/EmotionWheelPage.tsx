@@ -69,7 +69,7 @@ const EmotionWheelPage = () => {
   return (
     <div className="min-h-screen bg-background text-foreground">
       <SEOHead
-        title="Колесо эмоций онлайн — 87 чувств Брене Браун | Психолог Дмитрий Яцко"
+        title="Колесо эмоций — назвать чувство онлайн | Дмитрий Яцко"
         description="Интерактивное колесо эмоций по «Атласу сердца» Брене Браун: 13 категорий и 87 переживаний. Точное называние снижает интенсивность эмоции и помогает понять себя."
         path="/tools/emotion-wheel"
         schema={[faqSchema, howToSchema]}

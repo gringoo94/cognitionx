@@ -50,6 +50,17 @@ const GEO_REGIONS: Record<string, string[]> = {
   "/psiholog-dlya-it": ["DE", "NL", "PT", "GE"],
 };
 
+/**
+ * Marks the tags react-helmet-async also renders as Helmet-owned, so on mount
+ * Helmet reuses or replaces them in one step instead of adding a second copy.
+ */
+function markHelmetOwned(tag: string): string {
+  const owned =
+    /^<meta\s+(?:name="(?:description|robots|twitter:[^"]*)"|property="og:[^"]*")/i.test(tag) ||
+    /^<link\s+rel="(?:canonical"|alternate"\s+hreflang=)/i.test(tag);
+  return owned ? tag.replace(/\s*\/>$/, ' data-rh="true" />') : tag;
+}
+
 function alternateTags(routePath: string, canonicalUrl: string): string[] {
   const key = routePath.replace(/\/$/, "") || "/";
   const codes = ["ru", ...(GEO_REGIONS[key] || []).map((c) => `ru-${c}`), "x-default"];
@@ -284,7 +295,7 @@ export function seoPlugin(): Plugin {
           }
         }
 
-        const metaBlock = metaTags.join("\n    ");
+        const metaBlock = metaTags.map(markHelmetOwned).join("\n    ");
 
         // Inject full meta block after <head> opening + charset + viewport
         html = html.replace(
@@ -417,6 +428,7 @@ function renderRedirectHtml(
     `<meta property="og:description" content="${escapeAttr(description)}" />`,
   ]
     .filter(Boolean)
+    .map(markHelmetOwned)
     .join("\n    ");
 
   html = html.replace(/(<meta\s+name="viewport"[^>]*>)/, `$1\n    ${meta}`);
