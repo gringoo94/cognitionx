@@ -1,5 +1,7 @@
 # Roadmap
 
+- [x] Connect ABC analysis back to the cognitive-distortions overview and four relevant worked articles; exercise and safety boundaries preserved. All five reciprocal reading paths and a completed five-step ABC record pass on desktop/mobile, no page errors or overflow; four blog SEO tests pass, build OK. Not published.
+
 - [x] Add nine contextual sibling links in five cognitive-distortions articles without duplicate publications; seven reciprocal reading paths pass on desktop/mobile, new paragraphs visually checked, no page errors or page-wide overflow. Four blog SEO tests pass; catalogues refreshed (111 posts), build OK. Not published.
 
 - [x] Complete the cognitive-distortions overview as the series hub: all 11 table entries link to detailed articles; four scenario-based reading choices distinguish related conclusions. All 11 article roundtrips pass on desktop and mobile, no page errors or page-wide overflow; screenshots checked (mobile table retains its existing horizontal scroll). Four blog SEO tests pass; catalogues refreshed, 111 posts, build OK. Not published.

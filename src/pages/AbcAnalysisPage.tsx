@@ -69,6 +69,42 @@ const AbcAnalysisPage = () => {
 
         <AbcAnalysis />
 
+        <section className="mt-10 space-y-4" aria-labelledby="abc-thinking-styles">
+          <h2 id="abc-thinking-styles" className="text-xl font-semibold">Когда трудно отделить мысль от факта</h2>
+          <p className="text-muted-foreground leading-relaxed">
+            В одной записи могут сочетаться несколько способов мышления. Название — лишь подсказка:
+            важнее проверить основания конкретного вывода, а не найти у себя все искажения.
+          </p>
+          <ul className="space-y-3 text-muted-foreground leading-relaxed">
+            <li>
+              «Он мной недоволен», хотя человек этого не говорил —{" "}
+              <Link to="/blog/chtenie-myslej" className="text-primary hover:underline">чтение мыслей</Link>:
+              {" "}как различить наблюдение и догадку о другом человеке.
+            </li>
+            <li>
+              «Если всё пойдёт плохо, я не выдержу» —{" "}
+              <Link to="/blog/katastrofizaciya" className="text-primary hover:underline">катастрофизация</Link>:
+              {" "}как проверить последствия и учесть доступную поддержку.
+            </li>
+            <li>
+              «Я ошибся — значит, я неудачник» —{" "}
+              <Link to="/blog/lovushka-yarlykov" className="text-primary hover:underline">навешивание ярлыков</Link>:
+              {" "}как описать поступок без приговора всей личности.
+            </li>
+            <li>
+              «Мне виновато — значит, я поступил плохо» —{" "}
+              <Link to="/blog/emocionalnoe-obosnovanie" className="text-primary hover:underline">эмоциональное обоснование</Link>:
+              {" "}как признать чувство и отдельно проверить заключение.
+            </li>
+          </ul>
+          <p className="text-muted-foreground leading-relaxed">
+            Другие примеры и вопросы для проверки — в{" "}
+            <Link to="/blog/kognitivnye-iskazheniya-spisok-primery" className="text-primary hover:underline">обзоре 11 когнитивных искажений</Link>.
+            {" "}Неприятная мысль не обязательно ошибочна: реальные угрозы, насилие и медицинские симптомы
+            требуют внимания к безопасности и подходящей помощи, а не только переоценки мысли.
+          </p>
+        </section>
+
         <ToolFaq items={faq} />
         <section className="mt-4">
 
