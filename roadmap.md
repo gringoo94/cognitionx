@@ -1,5 +1,7 @@
 # Roadmap
 
+- [x] Add a fortune-telling article with four everyday examples, a safe CBT prediction-checking exercise, verified CCI references and reciprocal overview links. Four blog SEO tests and desktop/mobile overview round trip, ABC, GAD-7, catastrophising, mind-reading, emotional-learning and paid booking links pass; one H1, canonical, five FAQ answers, no horizontal overflow and no page errors verified. Search catalogues refreshed: 200 URLs, 107 posts. Build OK; not published.
+
 - [x] Add an article on discounting the positive with four everyday examples, a balanced CBT exercise, verified CCI references and reciprocal overview links. Four blog SEO tests and desktop/mobile overview round trip, ABC, CIPS, mind-reading, black-and-white thinking and paid booking links pass; one H1, canonical, five FAQ answers and no page errors verified. Search catalogues refreshed: 199 URLs, 106 posts. Build OK; not published. Existing preview ref/CSP warnings remain outside this content task.
 
 - [x] Add a mind-reading article with four everyday examples, a safe CBT hypothesis-checking exercise, verified CCI references and reciprocal overview links. Four blog SEO tests and desktop/mobile reading, overview round trip, ABC, labels, emotional-learning and booking navigation checks pass; five FAQ answers and canonical verified, no page errors, build OK. Search catalogues refreshed: 198 URLs, 105 posts. Not published.
