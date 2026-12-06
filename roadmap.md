@@ -1,5 +1,7 @@
 # Roadmap
 
+- [x] Expand the existing should-statements article without a duplicate publication: four worked everyday situations, five FAQ answers, cluster/ABC/FMPS/paid-booking links and verified CCI source. Four blog SEO tests pass; desktop/mobile reading, overview roundtrip and four destination flows, canonical, FAQ schema, no overflow or page errors verified. Catalogues refreshed: 204 URLs, 111 posts; build OK. Not published.
+
 - [x] Add a dedicated emotional-reasoning article with four everyday examples, a feelings-versus-conclusions CBT exercise and verified CCI references; reciprocal links with the overview and emotional-learning article. Four blog SEO tests pass; desktop/mobile two roundtrips and six destination flows, one H1, canonical, five FAQ answers, no overflow or page errors verified. Catalogues refreshed: 204 unique URLs, 111 posts. Build OK; not published.
 
 - [x] Add a negative-filter article with four everyday examples, a balanced-evidence CBT exercise, verified CCI sources and reciprocal overview links. Four blog SEO tests pass; desktop/mobile reading, overview roundtrip and eight destination clicks verified, one H1, canonical, five FAQ answers, no overflow or page errors. Catalogues refreshed: 203 unique URLs, 110 posts. Build OK; not published.
