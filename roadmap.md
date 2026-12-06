@@ -1,5 +1,7 @@
 # Roadmap
 
+- [x] Add a black-and-white thinking article with four everyday examples, a safe CBT continuum exercise, CCI references and reciprocal overview links. Four blog SEO tests and desktop/mobile reading, overview, ABC, FMPS, catastrophising and booking navigation checks pass; build OK. Search catalogues refreshed: 197 URLs, 104 posts. Not published. Existing preview console warnings about refs and blocked Cloud requests remain outside this content task; no page errors in the completed browser flow.
+
 - [x] Add catastrophising article with everyday examples, a worked CBT exercise, CCI references and reciprocal overview links. Semrush Moldova: 40 searches/month, difficulty 15/100 (not a ranking guarantee). Four blog SEO tests and desktop/mobile overview, ABC, GAD-7 and booking navigation checks pass; build OK. Search catalogues: 196 URLs and 103 blog posts. Not published.
 
 - [x] Complete reciprocal links between the cognitive-distortions overview and the three existing related articles; two existing links preserved, four added. Distinguish emotional reasoning from emotional learning. All three browser round trips and four blog SEO tests pass; build OK. Not published.
