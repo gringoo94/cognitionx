@@ -40,6 +40,16 @@ import {
 import { Button } from "@/components/ui/button";
 import { SITE_URL } from "@/lib/globalSchema";
 import { tests } from "@/data/tests";
+import { buildHubSchema } from "@/lib/hubSchema";
+import PageByline from "@/components/PageByline";
+
+// First publication and last visible content change of this page; update
+// TOOLS_MODIFIED whenever the catalogue or its copy changes.
+const TOOLS_PUBLISHED = "2026-04-11";
+const TOOLS_MODIFIED = "2026-12-11";
+const TOOLS_TITLE = "Упражнения КПТ и психологические тесты онлайн бесплатно";
+const TOOLS_DESCRIPTION =
+  "Упражнения КПТ онлайн и около 30 психологических тестов бесплатно: ABC-анализ, дневник мыслей, колесо эмоций, PHQ-9, GAD-7. Без регистрации.";
 
 type ToolCard = {
   to: string;
@@ -237,25 +247,18 @@ const Tools = () => {
     .map((s) => tests.find((t) => t.slug === s))
     .filter(Boolean) as typeof tests;
 
-  const itemListSchema = {
-    "@context": "https://schema.org",
-    "@type": "ItemList",
-    name: "Инструменты КПТ и психологические тесты",
-    itemListElement: [
-      ...featuredTests.map((t, i) => ({
-        "@type": "ListItem",
-        position: i + 1,
-        url: `${SITE_URL}/tools/tests/${t.slug}`,
-        name: t.title,
-      })),
-      ...interactiveTools.map((t, i) => ({
-        "@type": "ListItem",
-        position: featuredTests.length + i + 1,
-        url: `${SITE_URL}${t.to}`,
-        name: t.title,
-      })),
+  const hubSchema = buildHubSchema({
+    path: "/tools",
+    name: TOOLS_TITLE,
+    description: TOOLS_DESCRIPTION,
+    datePublished: TOOLS_PUBLISHED,
+    dateModified: TOOLS_MODIFIED,
+    listName: "Инструменты КПТ и психологические тесты",
+    items: [
+      ...featuredTests.map((t) => ({ name: t.title, path: `/tools/tests/${t.slug}` })),
+      ...interactiveTools.map((t) => ({ name: t.title, path: t.to })),
     ],
-  };
+  });
 
   const faqSchema = {
     "@context": "https://schema.org",
@@ -270,11 +273,11 @@ const Tools = () => {
   return (
     <div className="min-h-screen bg-background">
       <SEOHead
-        title="Упражнения КПТ и психологические тесты онлайн бесплатно"
-        description="Упражнения КПТ онлайн и около 30 психологических тестов бесплатно: ABC-анализ, дневник мыслей, колесо эмоций, PHQ-9, GAD-7. Без регистрации."
+        title={TOOLS_TITLE}
+        description={TOOLS_DESCRIPTION}
         path="/tools"
         ogImage={`${SITE_URL}/og-tools.webp`}
-        schema={[itemListSchema, faqSchema]}
+        schema={[hubSchema, faqSchema]}
         breadcrumbs={[
           { name: "Главная", url: `${SITE_URL}/` },
           { name: "Инструменты", url: `${SITE_URL}/tools` },
@@ -318,6 +321,7 @@ const Tools = () => {
             Онлайн-упражнения когнитивно-поведенческой терапии и проверенные психологические шкалы — для самостоятельной
             практики или работы с психологом. Бесплатно, без регистрации, прямо в браузере.
           </motion.p>
+          <PageByline dateModified={TOOLS_MODIFIED} className="mt-4" />
           <motion.div
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}

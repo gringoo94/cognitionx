@@ -16,7 +16,15 @@ import DecisionMatrixCta from "@/components/DecisionMatrixCta";
 import { sanitizeHtml as sanitize } from "@/lib/sanitizeHtml";
 import MarkdownBlock from "@/components/MarkdownBlock";
 import BlogWorkbookCta from "@/components/BlogWorkbookCta";
-import { extractBlogFaq, shouldShowWorkbook, relatedPostsFor } from "@/lib/blogSeo";
+import {
+  extractBlogFaq,
+  shouldShowWorkbook,
+  relatedPostsFor,
+  blogWordCount,
+  blogBreadcrumbs,
+  buildArticleSchema,
+  buildFaqSchema,
+} from "@/lib/blogSeo";
 import {
   Accordion,
   AccordionContent,
@@ -66,65 +74,10 @@ const BlogPost = () => {
     );
   }
 
-  const wordCount = post.content
-    .filter((b: any) => typeof b.text === "string")
-    .reduce((sum: number, b: any) => sum + b.text.replace(/<[^>]+>/g, " ").trim().split(/\s+/).length, 0);
-
-  const canonicalUrl = `https://cognitionx.cloud/blog/${post.slug}`;
-  const absImage = post.image?.startsWith("http")
-    ? post.image
-    : `https://cognitionx.cloud${post.image?.startsWith("/") ? "" : "/"}${post.image || "og-default.webp"}`;
-  const primarySection = post.tags?.[0];
-
-  const articleSchema = {
-    "@context": "https://schema.org",
-    "@type": "BlogPosting",
-    "@id": `${canonicalUrl}#article`,
-    url: canonicalUrl,
-    mainEntityOfPage: {
-      "@type": "WebPage",
-      "@id": canonicalUrl,
-    },
-    isPartOf: { "@id": "https://cognitionx.cloud/#website" },
-    headline: post.title,
-    description: post.description,
-    image: {
-      "@type": "ImageObject",
-      url: absImage,
-      width: 1200,
-      height: 630,
-    },
-    datePublished: post.date,
-    dateModified: (post as any).updatedAt || post.date,
-    inLanguage: "ru-RU",
-    wordCount,
-    ...(primarySection ? { articleSection: primarySection } : {}),
-    keywords: post.tags?.join(", "),
-    author: { "@id": "https://cognitionx.cloud/#person" },
-    publisher: { "@id": "https://cognitionx.cloud/#organization" },
-    // Speakable: which parts AI voice agents / Google Assistant should read aloud.
-    // h1 + first paragraph of the article body are the most informative.
-    speakable: {
-      "@type": "SpeakableSpecification",
-      cssSelector: ["h1", "[data-speakable]"],
-    },
-    about: post.tags?.map((t) => ({ "@type": "Thing", name: t })),
-  };
-
+  const wordCount = blogWordCount(post);
+  const articleSchema = buildArticleSchema(post);
   const postFaq = extractBlogFaq(post);
-  const faqSchema = postFaq.length >= 2
-    ? {
-        "@context": "https://schema.org",
-        "@type": "FAQPage",
-        mainEntity: postFaq.map((q) => ({
-          "@type": "Question",
-          name: q.question,
-          acceptedAnswer: { "@type": "Answer", text: q.answer },
-        })),
-      }
-    : null;
-
-  const allSchema = faqSchema ? [articleSchema, faqSchema] : articleSchema;
+  const allSchema = postFaq.length >= 2 ? [articleSchema, buildFaqSchema(postFaq)] : articleSchema;
 
   const readingMin = Math.max(1, Math.round(wordCount / 180));
   const primaryTag = post.tags?.[0];
@@ -139,17 +92,7 @@ const BlogPost = () => {
         ogImage={post.image}
         ogType="article"
         schema={allSchema}
-        breadcrumbs={[
-          { name: "Главная", url: "https://cognitionx.cloud/" },
-          { name: "Блог", url: "https://cognitionx.cloud/blog" },
-          ...(primarySection
-            ? [{
-                name: primarySection,
-                url: `https://cognitionx.cloud/blog?tag=${encodeURIComponent(primarySection)}`,
-              }]
-            : []),
-          { name: post.title, url: `https://cognitionx.cloud/blog/${post.slug}` },
-        ]}
+        breadcrumbs={blogBreadcrumbs(post)}
       />
       <Navbar />
 

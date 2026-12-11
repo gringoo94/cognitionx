@@ -6,7 +6,8 @@ import * as path from "path";
 import { pathToFileURL } from "url";
 import { marked } from "marked";
 import { writeIndexNowManifest } from "./indexnow-manifest";
-import { relatedPostsFor } from "./src/lib/blogSeo";
+import { relatedPostsFor, buildArticleSchema, buildFaqSchema, blogBreadcrumbs, extractBlogFaq } from "./src/lib/blogSeo";
+import { breadcrumbListSchema } from "./src/lib/globalSchema";
 
 const SITE_URL = "https://cognitionx.cloud";
 const OG_IMAGE = `${SITE_URL}/og-default.webp`;
@@ -277,21 +278,16 @@ export function seoPlugin(): Plugin {
           const slug = route.path.replace(/^\/blog\//, "").replace(/\/$/, "");
           const post = blogPostsBySlug.get(slug);
           if (post) {
-            const blogPosting = {
-              "@context": "https://schema.org",
-              "@type": "BlogPosting",
-              headline: post.title,
-              description: post.description || post.title,
-              image: ogImage,
-              datePublished: post.date,
-              dateModified: post.dateModified || post.updatedAt || post.date,
-              mainEntityOfPage: { "@type": "WebPage", "@id": url },
-              author: { "@type": "Person", name: "Дмитрий Яцко", url: `${SITE_URL}/` },
-              publisher: { "@id": `${SITE_URL}/#organization` },
-              inLanguage: "ru-RU",
-            };
+            // Same nodes the article page renders: BlogPosting (author, dates),
+            // breadcrumbs and, when the article has a visible FAQ, FAQPage.
+            const faq = extractBlogFaq(post);
+            const blogPosting = [
+              buildArticleSchema(post),
+              breadcrumbListSchema(blogBreadcrumbs(post)),
+              ...(faq.length >= 2 ? [buildFaqSchema(faq)] : []),
+            ];
             metaTags.push(
-              `<script type="application/ld+json">${JSON.stringify(blogPosting)}</script>`
+              `<script type="application/ld+json">${JSON.stringify(blogPosting).replace(/</g, "\\u003c")}</script>`
             );
           }
         }
@@ -567,6 +563,11 @@ function renderArticleHtml(post: any, url: string, allPosts: any[] = []): string
     year: "numeric",
   });
 
+  const updated =
+    post.updatedAt && post.updatedAt !== post.date
+      ? ` · обновлено <time datetime="${post.updatedAt}">${new Date(post.updatedAt).toLocaleDateString("ru", { day: "numeric", month: "long", year: "numeric" })}</time>`
+      : "";
+
   const blocks: string[] = [];
   for (const block of post.content || []) {
     if (block.type === "preface") {
@@ -605,7 +606,7 @@ function renderArticleHtml(post: any, url: string, allPosts: any[] = []): string
     `<nav aria-label="Хлебные крошки"><a href="/">Главная</a> › <a href="/blog">Блог</a> › <span>${escapeHtml(post.title)}</span></nav>`,
     `<article>`,
     `<header>`,
-    `<time datetime="${dateIso}">${dateLabel}</time>`,
+    `<p>Автор: <a href="/about" rel="author">Дмитрий Яцко</a>, клинический психолог · <time datetime="${dateIso}">${dateLabel}</time>${updated}</p>`,
     `<h1>${escapeHtml(post.title)}</h1>`,
     `<p>${escapeHtml(post.description)}</p>`,
     tags ? `<div>${tags}</div>` : ``,

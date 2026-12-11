@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 import { Helmet } from "react-helmet-async";
-import { globalSchema, SITE_URL } from "@/lib/globalSchema";
+import { globalSchema, SITE_URL, breadcrumbListSchema } from "@/lib/globalSchema";
 
 interface BreadcrumbItem {
   name: string;
@@ -68,27 +68,17 @@ const SEOHead = ({
         ];
 
   // Keep prerender fallbacks for no-JS crawlers, but let Helmet own page metadata
-  // after mounting so client navigation cannot leave conflicting static tags.
+  // and JSON-LD after mounting so client navigation cannot leave conflicting or
+  // duplicated static tags (e.g. two FAQPage or BlogPosting nodes).
   useEffect(() => {
     document
       .querySelectorAll(
-        'link[rel="canonical"]:not([data-rh]), link[rel="alternate"][hreflang]:not([data-rh]), meta[name="description"]:not([data-rh]), meta[name="robots"]:not([data-rh]), meta[property^="og:"]:not([data-rh]), meta[property^="article:"]:not([data-rh]), meta[name^="twitter:"]:not([data-rh])'
+        'link[rel="canonical"]:not([data-rh]), link[rel="alternate"][hreflang]:not([data-rh]), meta[name="description"]:not([data-rh]), meta[name="robots"]:not([data-rh]), meta[property^="og:"]:not([data-rh]), meta[property^="article:"]:not([data-rh]), meta[name^="twitter:"]:not([data-rh]), script[type="application/ld+json"]:not([data-rh])'
       )
       .forEach((el) => el.parentNode?.removeChild(el));
   }, [url]);
 
-  const breadcrumbSchema = breadcrumbs?.length
-    ? {
-        "@context": "https://schema.org",
-        "@type": "BreadcrumbList",
-        itemListElement: breadcrumbs.map((b, i) => ({
-          "@type": "ListItem",
-          position: i + 1,
-          name: b.name,
-          item: b.url,
-        })),
-      }
-    : null;
+  const breadcrumbSchema = breadcrumbs?.length ? breadcrumbListSchema(breadcrumbs) : null;
 
   // Merge: global schema (Person/Org/WebSite) + page-specific + breadcrumbs.
   // noindex pages (privacy, informed consent) skip global schema to avoid noise.

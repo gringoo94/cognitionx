@@ -15,6 +15,16 @@ import { ArrowLeft, ArrowRight, Clock, Lock, Sparkles } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { SITE_URL } from "@/lib/globalSchema";
 import TestHistoryWidget from "@/components/tests/TestHistoryWidget";
+import { buildHubSchema } from "@/lib/hubSchema";
+import PageByline from "@/components/PageByline";
+
+// First publication and last visible content change of this page; update
+// TESTS_MODIFIED whenever the list of tests or its copy changes.
+const TESTS_PUBLISHED = "2026-05-10";
+const TESTS_MODIFIED = "2026-12-11";
+const TESTS_TITLE = "Психологические тесты онлайн бесплатно с расшифровкой";
+const TESTS_DESCRIPTION =
+  "Бесплатные психологические тесты онлайн: PHQ-9, BDI-II, BAI, GAD-7, PCL-5, ISI, ECR-S, WHO-5 и другие опросники для самонаблюдения с расшифровкой.";
 
 const clusters = [
   { key: "all", label: "Все" },
@@ -240,25 +250,18 @@ const TestsHub = () => {
     return tests.filter((t) => t.cluster === filter);
   }, [filter]);
 
-  const itemListSchema = {
-    "@context": "https://schema.org",
-    "@type": "ItemList",
-    name: "Психологические тесты онлайн",
-    itemListElement: [
-      ...tests.map((t, i) => ({
-        "@type": "ListItem",
-        position: i + 1,
-        url: `${SITE_URL}/tools/tests/${t.slug}`,
-        name: t.title,
-      })),
-      {
-        "@type": "ListItem",
-        position: tests.length + 1,
-        url: `${SITE_URL}/tools/schema-quiz`,
-        name: "Опросник ранних дезадаптивных схем (YSQ)",
-      },
+  const hubSchema = buildHubSchema({
+    path: "/tools/tests",
+    name: TESTS_TITLE,
+    description: TESTS_DESCRIPTION,
+    datePublished: TESTS_PUBLISHED,
+    dateModified: TESTS_MODIFIED,
+    listName: "Психологические тесты онлайн",
+    items: [
+      ...tests.map((t) => ({ name: t.title, path: `/tools/tests/${t.slug}` })),
+      { name: "Опросник ранних дезадаптивных схем (YSQ)", path: "/tools/schema-quiz" },
     ],
-  };
+  });
 
   // FAQPage schema removed: Google deprecated FAQ rich results (May 2026).
   // The visible FAQ section stays for users; no need to emit structured data.
@@ -266,10 +269,10 @@ const TestsHub = () => {
   return (
     <div className="min-h-screen bg-background text-foreground">
       <SEOHead
-        title="Психологические тесты онлайн бесплатно с расшифровкой"
-        description="Бесплатные психологические тесты онлайн: PHQ-9, BDI-II, BAI, GAD-7, PCL-5, ISI, ECR-S, WHO-5 и другие опросники для самонаблюдения с расшифровкой."
+        title={TESTS_TITLE}
+        description={TESTS_DESCRIPTION}
         path="/tools/tests"
-        schema={[itemListSchema]}
+        schema={[hubSchema]}
         breadcrumbs={[
           { name: "Главная", url: `${SITE_URL}/` },
           { name: "Инструменты", url: `${SITE_URL}/tools` },
@@ -300,6 +303,7 @@ const TestsHub = () => {
                 Каждый тест занимает от 2 до 7 минут и завершается понятной интерпретацией с PDF-отчётом
                 для психолога.
               </p>
+              <PageByline dateModified={TESTS_MODIFIED} className="mb-5" />
               <div className="flex flex-wrap gap-2 text-xs text-muted-foreground">
                 {[
                   { icon: Sparkles, label: "Бесплатно" },

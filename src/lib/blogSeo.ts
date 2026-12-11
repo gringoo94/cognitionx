@@ -1,4 +1,5 @@
 import type { BlogPost } from "../data/blogPosts";
+import { SITE_URL, authorNode, publisherNode, type BreadcrumbItem } from "./globalSchema";
 
 export interface FaqItem {
   question: string;
@@ -104,4 +105,69 @@ export function relatedPostsFor<T extends { slug: string; tags?: string[] }>(
   return posts
     .filter((p) => p.slug !== slug && tags.some((t) => (p.tags ?? []).includes(t)))
     .slice(0, limit);
+}
+
+type SchemaPost = Pick<BlogPost, "slug" | "title" | "description" | "date" | "tags" | "content"> &
+  Partial<Pick<BlogPost, "image" | "updatedAt">>;
+
+const absoluteImage = (image?: string) =>
+  image?.startsWith("http") ? image : `${SITE_URL}${image?.startsWith("/") ? "" : "/"}${image || "og-default.webp"}`;
+
+export function blogWordCount(post: Pick<BlogPost, "content">): number {
+  return post.content
+    .filter((b) => typeof b.text === "string")
+    .reduce((sum, b) => sum + clean(b.text).split(/\s+/).filter(Boolean).length, 0);
+}
+
+/** Breadcrumb trail of an article; shared by the page and the crawler prerender. */
+export function blogBreadcrumbs(post: Pick<BlogPost, "slug" | "title" | "tags">): BreadcrumbItem[] {
+  const section = post.tags?.[0];
+  return [
+    { name: "Главная", url: `${SITE_URL}/` },
+    { name: "Блог", url: `${SITE_URL}/blog` },
+    ...(section ? [{ name: section, url: `${SITE_URL}/blog?tag=${encodeURIComponent(section)}` }] : []),
+    { name: post.title, url: `${SITE_URL}/blog/${post.slug}` },
+  ];
+}
+
+/**
+ * BlogPosting schema of an article: structure, author and dates.
+ * Shared by the article page and the crawler prerender so both emit the same node.
+ */
+export function buildArticleSchema(post: SchemaPost) {
+  const url = `${SITE_URL}/blog/${post.slug}`;
+  const section = post.tags?.[0];
+  return {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "@id": `${url}#article`,
+    url,
+    mainEntityOfPage: { "@type": "WebPage", "@id": url },
+    isPartOf: { "@id": `${SITE_URL}/#website` },
+    headline: post.title,
+    description: post.description || post.title,
+    image: { "@type": "ImageObject", url: absoluteImage(post.image), width: 1200, height: 630 },
+    datePublished: post.date,
+    dateModified: post.updatedAt || post.date,
+    inLanguage: "ru-RU",
+    isAccessibleForFree: true,
+    wordCount: blogWordCount(post),
+    ...(section ? { articleSection: section } : {}),
+    ...(post.tags?.length ? { keywords: post.tags.join(", "), about: post.tags.map((t) => ({ "@type": "Thing", name: t })) } : {}),
+    author: authorNode,
+    publisher: publisherNode,
+    speakable: { "@type": "SpeakableSpecification", cssSelector: ["h1", "[data-speakable]"] },
+  };
+}
+
+export function buildFaqSchema(items: FaqItem[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: items.map((q) => ({
+      "@type": "Question",
+      name: q.question,
+      acceptedAnswer: { "@type": "Answer", text: q.answer },
+    })),
+  };
 }

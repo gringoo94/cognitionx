@@ -111,3 +111,40 @@ export const websiteSchema = {
 };
 
 export const globalSchema = [personSchema, organizationSchema, websiteSchema];
+
+/** Author and publisher nodes for page-level schema: same @id as the global graph,
+ *  with name and profile URL inline for crawlers that do not resolve references. */
+export const authorNode = {
+  "@type": "Person",
+  "@id": `${SITE_URL}/#person`,
+  name: personSchema.name,
+  jobTitle: personSchema.jobTitle,
+  url: `${SITE_URL}/about`,
+};
+
+export const publisherNode = {
+  "@type": "Organization",
+  "@id": `${SITE_URL}/#organization`,
+  name: organizationSchema.name,
+  url: SITE_URL,
+  logo: organizationSchema.logo,
+};
+
+export interface BreadcrumbItem {
+  name: string;
+  url: string;
+}
+
+export function breadcrumbListSchema(items: BreadcrumbItem[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "@id": `${items[items.length - 1].url}#breadcrumb`,
+    itemListElement: items.map((b, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      name: b.name,
+      item: b.url,
+    })),
+  };
+}
