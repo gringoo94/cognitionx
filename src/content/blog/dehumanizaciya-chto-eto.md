@@ -5,7 +5,7 @@ description: "Дегуманизация — это восприятие чел�
 slug: "dehumanizaciya-chto-eto"
 date: "2026-05-06"
 updatedAt: "2026-07-16"
-image: "/blog/ontologiya-psihoterapii.png"
+image: "/blog/ontologiya-psihoterapii.webp"
 tags:
   - "Дегуманизация"
   - "Отношения"

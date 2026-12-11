@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { extractBlogFaq, shouldShowWorkbook, relatedFromClusters } from "./blogSeo";
+import { extractBlogFaq, shouldShowWorkbook, relatedFromClusters, relatedPostsFor } from "./blogSeo";
 
 describe("blog SEO rules", () => {
   it("builds FAQ only from visible markdown questions", () => {
@@ -33,5 +33,23 @@ describe("search titles", () => {
     const dolzhen = blogPosts.find((p) => p.slug === "lovushka-dolzhen");
     expect(dolzhen?.seoTitle).toBe("Мысли «я должен»: как долженствование вызывает вину и тревогу");
     expect(dolzhen?.title).toBe("Мысли «я должен»: как долженствование вызывает вину и тревогу и что с этим делать");
+  });
+});
+
+describe("relatedPostsFor", () => {
+  const posts = [
+    { slug: "trevoga-bez-prichiny", tags: ["тревога"] },
+    { slug: "kak-izbavitsya-ot-trevogi", tags: ["тревога"] },
+    { slug: "a", tags: ["сон"] },
+    { slug: "b", tags: ["сон"] },
+    { slug: "c", tags: ["другое"] },
+  ];
+  it("uses the topic cluster when the article belongs to one", () => {
+    const slugs = relatedPostsFor("trevoga-bez-prichiny", posts).map((p) => p.slug);
+    expect(slugs).toContain("kak-izbavitsya-ot-trevogi");
+    expect(slugs).not.toContain("trevoga-bez-prichiny");
+  });
+  it("falls back to shared tags and never links an article to itself", () => {
+    expect(relatedPostsFor("a", posts).map((p) => p.slug)).toEqual(["b"]);
   });
 });

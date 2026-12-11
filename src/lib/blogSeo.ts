@@ -1,4 +1,4 @@
-import type { BlogPost } from "@/data/blogPosts";
+import type { BlogPost } from "../data/blogPosts";
 
 export interface FaqItem {
   question: string;
@@ -73,4 +73,35 @@ export function relatedFromClusters(slug: string, limit = 3): string[] {
     for (const s of c) if (s !== slug && !out.includes(s)) out.push(s);
   }
   return out.slice(0, limit);
+}
+
+/** Per-slug related-post overrides; replace the cluster and tag-based picks. */
+const RELATED_OVERRIDES: Record<string, string[]> = {
+  "shema-terapiya-polnyj-gajd": [
+    "8-prepyatstvij-na-puti-k-peremenam",
+    "emocionalnaya-vera",
+    "izbeganie-pobeg-ot-lovushki",
+  ],
+};
+
+/**
+ * Related posts for an article: override, then topic cluster, then shared tags.
+ * Shared by the article page and the crawler prerender so both link the same posts.
+ */
+export function relatedPostsFor<T extends { slug: string; tags?: string[] }>(
+  slug: string,
+  posts: T[],
+  limit = 3,
+): T[] {
+  const cluster = relatedFromClusters(slug, limit);
+  const picked = RELATED_OVERRIDES[slug] ?? (cluster.length ? cluster : undefined);
+  if (picked) {
+    return picked
+      .map((s) => posts.find((p) => p.slug === s))
+      .filter((p): p is T => Boolean(p));
+  }
+  const tags = posts.find((p) => p.slug === slug)?.tags ?? [];
+  return posts
+    .filter((p) => p.slug !== slug && tags.some((t) => (p.tags ?? []).includes(t)))
+    .slice(0, limit);
 }

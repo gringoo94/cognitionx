@@ -16,7 +16,7 @@ import DecisionMatrixCta from "@/components/DecisionMatrixCta";
 import { sanitizeHtml as sanitize } from "@/lib/sanitizeHtml";
 import MarkdownBlock from "@/components/MarkdownBlock";
 import BlogWorkbookCta from "@/components/BlogWorkbookCta";
-import { extractBlogFaq, shouldShowWorkbook, relatedFromClusters } from "@/lib/blogSeo";
+import { extractBlogFaq, shouldShowWorkbook, relatedPostsFor } from "@/lib/blogSeo";
 import {
   Accordion,
   AccordionContent,
@@ -43,24 +43,7 @@ const BlogPost = () => {
   }, [slug]);
 
 
-  // Per-slug related-post overrides. When present, replaces the tag-based auto pick.
-  const RELATED_OVERRIDES: Record<string, string[]> = {
-    "shema-terapiya-polnyj-gajd": [
-      "8-prepyatstvij-na-puti-k-peremenam",
-      "emocionalnaya-vera",
-      "izbeganie-pobeg-ot-lovushki",
-    ],
-  };
-  const clusterSlugs = slug ? relatedFromClusters(slug) : [];
-  const overrideSlugs = slug ? RELATED_OVERRIDES[slug] ?? (clusterSlugs.length ? clusterSlugs : undefined) : undefined;
-  const relatedPosts = overrideSlugs
-    ? overrideSlugs
-        .map((s) => allPosts.find((p) => p.slug === s))
-        .filter((p): p is NonNullable<typeof p> => Boolean(p))
-    : allPosts
-        .filter((p) => p.slug !== slug)
-        .filter((p) => post?.tags?.some((t) => p.tags.includes(t)))
-        .slice(0, 3);
+  const relatedPosts = slug && post ? relatedPostsFor(slug, allPosts) : [];
 
   if (isLoading) {
     return (

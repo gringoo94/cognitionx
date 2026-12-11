@@ -1,3 +1,4 @@
+import { buildGeoAlternates } from "@/lib/geoAlternates";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
@@ -78,12 +79,7 @@ const LandingPageKishinev = () => (
       description={kishinevGeoInput.description}
       path="/psiholog-kishinev"
       schema={[businessSchema, serviceSchema, ...(localFaqSchema ? [localFaqSchema] : []), testimonialsSchema]}
-      alternates={[
-        { hreflang: "ru", href: "/psiholog-kishinev" },
-        { hreflang: "ro-MD", href: "/psiholog-kishinev" },
-        { hreflang: "ro", href: "/psiholog-kishinev" },
-        { hreflang: "x-default", href: "/psiholog-kishinev" },
-      ]}
+      alternates={buildGeoAlternates("/psiholog-kishinev", ["MD"])}
       breadcrumbs={[
         { name: "Главная", url: "https://cognitionx.cloud/" },
         { name: "Психолог в Кишинёве", url: "https://cognitionx.cloud/psiholog-kishinev" },

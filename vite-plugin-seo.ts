@@ -6,6 +6,7 @@ import * as path from "path";
 import { pathToFileURL } from "url";
 import { marked } from "marked";
 import { writeIndexNowManifest } from "./indexnow-manifest";
+import { relatedPostsFor } from "./src/lib/blogSeo";
 
 const SITE_URL = "https://cognitionx.cloud";
 const OG_IMAGE = `${SITE_URL}/og-default.webp`;
@@ -323,6 +324,14 @@ export function seoPlugin(): Plugin {
           }
         }
         const slugMatch = routePath.match(/^\/blog\/([^/]+)$/);
+        // The catalogue loads its posts client-side, so its prerender lists none:
+        // give crawlers a plain link to every article.
+        if (ssrHtml && routePath === "/blog") {
+          const list = renderBlogIndexList([...blogPostsBySlug.values()]);
+          const at = ssrHtml.lastIndexOf("</main>");
+          if (at >= 0) ssrHtml = ssrHtml.slice(0, at) + list + ssrHtml.slice(at);
+          else ssrFailures.push("/blog (no </main> for the article list)");
+        }
         if (ssrHtml) {
           html = html.replace(/<div id="root"><\/div>/, () => `<div id="root">${ssrHtml}</div>`);
           // Page JSON-LD from SEOHead (already includes the global Person/Org/WebSite),
@@ -337,7 +346,7 @@ export function seoPlugin(): Plugin {
         } else if (slugMatch) {
           const post = blogPostsBySlug.get(slugMatch[1]);
           if (post) {
-            const articleHtml = renderArticleHtml(post, url);
+            const articleHtml = renderArticleHtml(post, url, [...blogPostsBySlug.values()]);
             html = html.replace(
               /<div id="root"><\/div>/,
               `<div id="root">${articleHtml}</div>`
@@ -521,7 +530,36 @@ function writeSitemap(
  * the article without executing JavaScript. Content is replaced on hydration
  * since main.tsx uses createRoot (no hydration mismatch).
  */
-function renderArticleHtml(post: any, url: string): string {
+/** Static list of every article for the /blog prerender, newest first. */
+function renderBlogIndexList(posts: any[]): string {
+  const items = [...posts]
+    .sort((a, b) => String(b.date).localeCompare(String(a.date)))
+    .map((p) => `<li><a href="/blog/${p.slug}">${escapeHtml(p.title)}</a></li>`)
+    .join("");
+  return `<section aria-label="Все статьи"><h2>Все статьи</h2><ul>${items}</ul></section>`;
+}
+
+/** Site links for the article prerender, mirroring Navbar and Footer. */
+const ARTICLE_NAV: [string, string][] = [
+  ["/", "Главная"],
+  ["/about", "Обо мне"],
+  ["/blog", "Блог"],
+  ["/tools", "Инструменты"],
+  ["/contact", "Контакты"],
+  ["/booking", "Записаться"],
+];
+const ARTICLE_FOOTER: [string, string][] = [
+  ["/cbt-therapy", "КПТ"],
+  ["/schema-therapy", "Схема-терапия"],
+  ["/online-therapy", "Онлайн-терапия"],
+  ["/specialists", "Специалисты"],
+  ["/privacy", "Конфиденциальность"],
+  ["/informed-consent", "Информированное согласие"],
+];
+const linkList = (links: [string, string][]) =>
+  links.map(([href, label]) => `<a href="${href}">${escapeHtml(label)}</a>`).join(" · ");
+
+function renderArticleHtml(post: any, url: string, allPosts: any[] = []): string {
   const dateIso = post.date;
   const dateLabel = new Date(post.date).toLocaleDateString("ru", {
     day: "numeric",
@@ -557,8 +595,14 @@ function renderArticleHtml(post: any, url: string): string {
     .map((t: string) => `<span>${escapeHtml(t)}</span>`)
     .join(" ");
 
+  const related = relatedPostsFor(post.slug, allPosts)
+    .map((rp: any) => `<li><a href="/blog/${rp.slug}">${escapeHtml(rp.title)}</a></li>`)
+    .join("");
+
   return [
+    `<header><nav aria-label="Основная навигация">${linkList(ARTICLE_NAV)}</nav></header>`,
     `<main>`,
+    `<nav aria-label="Хлебные крошки"><a href="/">Главная</a> › <a href="/blog">Блог</a> › <span>${escapeHtml(post.title)}</span></nav>`,
     `<article>`,
     `<header>`,
     `<time datetime="${dateIso}">${dateLabel}</time>`,
@@ -569,7 +613,10 @@ function renderArticleHtml(post: any, url: string): string {
     blocks.join(""),
     `<footer><p><a href="${url}">${url}</a></p></footer>`,
     `</article>`,
+    related ? `<aside><h2>Читайте также</h2><ul>${related}</ul></aside>` : ``,
+    `<p><a href="/blog">Все статьи блога</a> · <a href="/booking">Записаться на консультацию</a></p>`,
     `</main>`,
+    `<footer><nav aria-label="Разделы сайта">${linkList(ARTICLE_FOOTER)}</nav></footer>`,
   ].join("");
 }
 

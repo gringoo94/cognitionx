@@ -16,3 +16,4 @@
 - Blog posts may set `seoTitle` (after `description` in TS entries, in frontmatter for Markdown); prerender and the client `<title>` use it as-is, the H1 and catalogues keep `title`. Why: search titles must stay within the length limit without rewriting visible headings, and the catalogue scripts parse `title` then `description` by position.
 
 - Static head tags that SEOHead also renders (description, canonical, hreflang, robots, og:, twitter:) carry `data-rh="true"` in `index.html` and prerender output (`markHelmetOwned`). Why: Helmet then reuses or replaces them in one step, so rendering crawlers never see two copies.
+- Blog prerender links: article fallback HTML carries site nav, breadcrumbs and related posts from `relatedPostsFor` (shared with BlogPost), and the `/blog` prerender gets a static list of every post. Why: posts load client-side, so crawlers without JS otherwise see dead-end articles and an empty catalogue.

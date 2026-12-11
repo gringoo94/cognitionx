@@ -5,7 +5,7 @@ description: "Схема-терапия Джеффри Янга: 18 ранних
 slug: "shema-terapiya-polnyj-gajd"
 date: "2026-06-27"
 updatedAt: "2026-07-10"
-cover: "/blog/ontologiya-psihoterapii.png"
+cover: "/blog/ontologiya-psihoterapii.webp"
 tags:
   - "Схема-терапия"
   - "Психотерапия"

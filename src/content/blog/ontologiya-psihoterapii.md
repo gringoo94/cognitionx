@@ -5,7 +5,7 @@ description: "Почему КПТ, психоанализ, схема-терап
 slug: "ontologiya-psihoterapii"
 date: "2026-05-06"
 updatedAt: "2026-07-18"
-image: "/blog/ontologiya-psihoterapii.png"
+image: "/blog/ontologiya-psihoterapii.webp"
 tags:
   - "Психотерапия"
   - "КПТ"
