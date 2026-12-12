@@ -1,5 +1,7 @@
 # Roadmap
 
+- [x] Check other forms: preview Contact submit, /start with Telegram and email, both article subscription placements saved five rows and received successful Telegram responses; test rows removed. Admin login rejects invalid credentials and remains usable; successful admin sign-in not tested. Published HTML still lacks the Cloud CSP permission and awaits publication of the existing fix.
+
 - [x] Restore consultation form delivery: CSP allows the configured Lovable Cloud origin without disabling other restrictions. Published-site failure reproduced; corrected preview browser submission saved and Telegram returned success; only the test row removed. Publish needed for the live fix.
 
 - [x] Search titles: 39 blog posts got a shorter `seoTitle` (visible H1 unchanged), /tools and /tools/tests titles and 13 descriptions shortened. All 204 indexable pages now have titles ≤ 65 and descriptions ≤ 165 characters; prerender check, title-length test and browser check pass. /blog/5-kpt-uprazhnenij content and in-person mentions untouched by user decision (2026-12-06). Not published.
