@@ -1,5 +1,7 @@
 # Roadmap
 
+- [x] Restore consultation form delivery: CSP allows the configured Lovable Cloud origin without disabling other restrictions. Published-site failure reproduced; corrected preview browser submission saved and Telegram returned success; only the test row removed. Publish needed for the live fix.
+
 - [x] Search titles: 39 blog posts got a shorter `seoTitle` (visible H1 unchanged), /tools and /tools/tests titles and 13 descriptions shortened. All 204 indexable pages now have titles ≤ 65 and descriptions ≤ 165 characters; prerender check, title-length test and browser check pass. /blog/5-kpt-uprazhnenij content and in-person mentions untouched by user decision (2026-12-06). Not published.
 
 - [x] IndexNow: key file, build manifest (204 pages, 31 redirects, identical across two builds), `indexnow-sync` function with dry-run/full modes, retries, logging, mass-removal guard, daily 04:30 UTC schedule. Nine unit tests pass; unauthenticated calls return 401. Not published.
