@@ -1,5 +1,7 @@
 # Roadmap
 
+- [x] Improve homepage LCP: removed first-screen text entrance delay (local heading delay ~0.6s → none on desktop/mobile). Both viewports pass immediate visibility, photo enlargement and booking navigation, with no page errors; build OK. Real-visitor baseline: homepage LCP p75 3306ms/51 readings, FCP p75 2936ms/86 readings (Dec 6–13). Publication and new field measurements needed to confirm LCP impact. Photo wording unchanged pending owner choice.
+
 - [x] Check other forms: preview Contact submit, /start with Telegram and email, both article subscription placements saved five rows and received successful Telegram responses; test rows removed. Admin login rejects invalid credentials and remains usable; successful admin sign-in not tested. Published HTML still lacks the Cloud CSP permission and awaits publication of the existing fix.
 
 - [x] Restore consultation form delivery: CSP allows the configured Lovable Cloud origin without disabling other restrictions. Published-site failure reproduced; corrected preview browser submission saved and Telegram returned success; only the test row removed. Publish needed for the live fix.

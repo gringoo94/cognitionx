@@ -20,3 +20,5 @@
 - Article schema comes from `buildArticleSchema`/`blogBreadcrumbs` (`blogSeo.ts`) and catalogue pages («Инструменты», «Тесты») from `buildHubSchema`; the page and the prerender plugin call the same builders, author/publisher are `authorNode`/`publisherNode`, and hub dates are constants in the page that match its visible byline. Why: crawlers with and without JS must see one identical node, and dates in schema must be documented and visible.
 - SEOHead removes static (non-Helmet) JSON-LD on mount. Why: the prerendered copy plus Helmet's copy would give rendering crawlers duplicate FAQPage/BlogPosting nodes.
 - HTML CSP connect-src includes the Vite-substituted VITE_SUPABASE_URL. Why: the connected Lovable Cloud origin must remain reachable for forms even when its hostname changes.
+
+- Homepage first-screen text renders without entrance opacity or viewport animations. Why: animation hides prerendered text and delays mobile LCP after client mounting.
