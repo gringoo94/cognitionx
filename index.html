@@ -33,7 +33,7 @@
       http-equiv="Content-Security-Policy"
       content="
         default-src 'self';
-        script-src 'self' 'sha256-6Sc6vih+aLHECgyOwQbMy8efY3VSPcZNsomnIIgaMJQ=' 'sha256-bckM80Q5ONLZ4Kt7I7ipwd304FD5mb5lIzqI+4NOIko=' https://www.googletagmanager.com https://www.google-analytics.com https://cdn.jsdelivr.net https://mc.yandex.ru https://mc.yandex.com https://cdn.gpteng.co;
+        script-src 'self' 'sha256-M8wB90BQP7HNY0g0Yz7TqI7mRu22LJ/dWPbtH9Wk8Eg=' 'sha256-bckM80Q5ONLZ4Kt7I7ipwd304FD5mb5lIzqI+4NOIko=' https://www.googletagmanager.com https://www.google-analytics.com https://cdn.jsdelivr.net https://mc.yandex.ru https://mc.yandex.com https://cdn.gpteng.co;
         script-src-attr 'none';
         style-src 'self' 'unsafe-inline';
         font-src 'self' data:;
@@ -215,8 +215,13 @@
     <script>
       (function(){
         var loaded = false;
+        var delayTimer;
+        var events = ['scroll','mousemove','touchstart','keydown','click'];
         function loadAnalytics(){
           if (loaded) return; loaded = true;
+          clearTimeout(delayTimer);
+          window.removeEventListener('load', scheduleAnalytics);
+          events.forEach(function(ev){ window.removeEventListener(ev, loadAnalytics); });
 
           // Google Tag Manager
           (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
@@ -237,14 +242,14 @@
         // Allows the app to request loading the remaining analytics providers
         window.loadAnalytics = loadAnalytics;
 
-        // Load on first interaction OR after 4s idle (whichever comes first)
-        var events = ['scroll','mousemove','touchstart','keydown','click'];
+        // An idle callback can fire before first paint: it is not a delay.
+        // Keep downloads out of initial loading, unless the visitor interacts.
         events.forEach(function(ev){ window.addEventListener(ev, loadAnalytics, { once: true, passive: true }); });
-        if ('requestIdleCallback' in window) {
-          requestIdleCallback(loadAnalytics, { timeout: 4000 });
-        } else {
-          setTimeout(loadAnalytics, 3500);
+        function scheduleAnalytics(){
+          delayTimer = setTimeout(loadAnalytics, 4000);
         }
+        if (document.readyState === 'complete') scheduleAnalytics();
+        else window.addEventListener('load', scheduleAnalytics, { once: true });
       })();
     </script>
     <link rel="icon" type="image/png" href="/favicon.png">

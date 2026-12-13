@@ -22,3 +22,4 @@
 - HTML CSP connect-src includes the Vite-substituted VITE_SUPABASE_URL. Why: the connected Lovable Cloud origin must remain reachable for forms even when its hostname changes.
 
 - Homepage first-screen text renders without entrance opacity or viewport animations. Why: animation hides prerendered text and delays mobile LCP after client mounting.
+- Optional analytics downloads wait until four seconds after window load, or the first visitor interaction; update the inline CSP hash when editing the loader. Why: requestIdleCallback alone can run before first paint and compete with LCP resources.

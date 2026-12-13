@@ -1,5 +1,7 @@
 # Roadmap
 
+- [x] Reduce remaining homepage LCP competition: optional GTM/Yandex downloads now wait four seconds after window load or first interaction, instead of an idle callback that ran before first paint. Desktop/mobile browser checks confirm no early requests, first-click photo enlargement, delayed automatic loading and no duplicate downloads or page errors; five loading/security/Meta tests pass. Baseline Dec 6–13: homepage LCP p75 3340ms/53 readings, FCP p75 2944ms/89 readings. Wording unchanged; publication and fresh visitor readings needed to quantify impact.
+
 - [x] Improve homepage LCP: removed first-screen text entrance delay (local heading delay ~0.6s → none on desktop/mobile). Both viewports pass immediate visibility, photo enlargement and booking navigation, with no page errors; build OK. Real-visitor baseline: homepage LCP p75 3306ms/51 readings, FCP p75 2936ms/86 readings (Dec 6–13). Publication and new field measurements needed to confirm LCP impact. Photo wording unchanged pending owner choice.
 
 - [x] Check other forms: preview Contact submit, /start with Telegram and email, both article subscription placements saved five rows and received successful Telegram responses; test rows removed. Admin login rejects invalid credentials and remains usable; successful admin sign-in not tested. Published HTML still lacks the Cloud CSP permission and awaits publication of the existing fix.
