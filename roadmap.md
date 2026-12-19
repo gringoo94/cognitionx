@@ -90,3 +90,5 @@
 - [ ] Monthly: price/mention audit, sitemap check
 - [ ] November: re-enable regular therapy + team booking (teamBookingEnabled)
 - Not now: new content (DBT workbook), Kishinev photos/reviews
+
+- [x] December 19 LCP: removed eager Framer Motion imports from Navbar and TelegramCTA; header menus use lightweight CSS fades and first-consultation content is immediately visible. Production initial preloads omit motion-vendor (127,033 bytes / 41,782 gzip); later sections retain animations. Desktop/mobile preview and production-asset browser checks pass for menus and photo enlargement; five analytics/Meta tests pass. Latest 7-day homepage LCP p75: 4,000ms / 30 collapsed series. Earlier analytics delay remains absent from published HTML; publish and fresh field readings are required to quantify combined impact.

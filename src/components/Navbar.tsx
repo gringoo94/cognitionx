@@ -2,7 +2,6 @@ import { useState, useRef, useEffect } from "react";
 import { Menu, X, ChevronDown, Brain, HeartPulse, Flame, Users, Shield, Zap, MonitorSmartphone, Sparkles, Pill } from "lucide-react";
 import { Link, useLocation } from "react-router-dom";
 import { Button } from "@/components/ui/button";
-import { motion, AnimatePresence } from "framer-motion";
 import logo from "@/assets/logo.webp";
 
 const specGroups = [
@@ -83,8 +82,7 @@ const Navbar = () => {
         <a key={l.href} href={l.href} className={className}>
           {l.label}
           {active && (
-            <motion.span
-              layoutId="nav-indicator"
+            <span
               className="absolute -bottom-1 left-0 right-0 h-0.5 rounded-full bg-primary"
             />
           )}
@@ -95,8 +93,7 @@ const Navbar = () => {
       <Link key={l.href} to={l.href} className={className}>
         {l.label}
         {active && (
-          <motion.span
-            layoutId="nav-indicator"
+          <span
             className="absolute -bottom-1 left-0 right-0 h-0.5 rounded-full bg-primary"
           />
         )}
@@ -160,14 +157,9 @@ const Navbar = () => {
                 className={`w-3.5 h-3.5 transition-transform duration-200 ${specOpen ? "rotate-180" : ""}`}
               />
             </button>
-            <AnimatePresence>
               {specOpen && (
-                <motion.div
-                  initial={{ opacity: 0, y: -8 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -8 }}
-                  transition={{ duration: 0.15, ease: "easeOut" }}
-                  className="absolute top-full left-1/2 -translate-x-1/2 mt-3 w-[480px] rounded-xl border border-border/60 bg-card/95 backdrop-blur-md shadow-xl p-4 z-50"
+                <div
+                  className="animate-in fade-in duration-150 motion-reduce:animate-none absolute top-full left-1/2 -translate-x-1/2 mt-3 w-[480px] rounded-xl border border-border/60 bg-card/95 backdrop-blur-md shadow-xl p-4 z-50"
                 >
                   <div className="grid grid-cols-3 gap-4">
                     {specGroups.map((group) => (
@@ -199,9 +191,8 @@ const Navbar = () => {
                       </div>
                     ))}
                   </div>
-                </motion.div>
+                </div>
               )}
-            </AnimatePresence>
           </div>
 
           {links.slice(2).map(renderDesktopLink)}
@@ -218,43 +209,28 @@ const Navbar = () => {
             aria-label={open ? "Закрыть меню" : "Открыть меню"}
           >
             <div>
-              <AnimatePresence mode="wait" initial={false}>
                 {open ? (
-                  <motion.div
+                  <div
                     key="close"
-                    initial={{ rotate: -90, opacity: 0 }}
-                    animate={{ rotate: 0, opacity: 1 }}
-                    exit={{ rotate: 90, opacity: 0 }}
-                    transition={{ duration: 0.15 }}
                   >
                     <X className="w-5 h-5" />
-                  </motion.div>
+                  </div>
                 ) : (
-                  <motion.div
+                  <div
                     key="menu"
-                    initial={{ rotate: 90, opacity: 0 }}
-                    animate={{ rotate: 0, opacity: 1 }}
-                    exit={{ rotate: -90, opacity: 0 }}
-                    transition={{ duration: 0.15 }}
                   >
                     <Menu className="w-5 h-5" />
-                  </motion.div>
+                  </div>
                 )}
-              </AnimatePresence>
             </div>
           </button>
         </div>
       </div>
 
       {/* Mobile menu */}
-      <AnimatePresence>
         {open && (
-          <motion.div
-            initial={{ height: 0, opacity: 0 }}
-            animate={{ height: "auto", opacity: 1 }}
-            exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.25, ease: "easeInOut" }}
-            className="lg:hidden overflow-hidden border-t border-border/60"
+          <div
+            className="animate-in fade-in duration-200 motion-reduce:animate-none lg:hidden overflow-hidden border-t border-border/60"
           >
             <div className="bg-card/95 backdrop-blur-md p-5 space-y-1 text-sm text-muted-foreground">
               {links.slice(0, 2).map(renderMobileLink)}
@@ -272,14 +248,9 @@ const Navbar = () => {
                     className={`w-4 h-4 transition-transform duration-200 ${specOpen ? "rotate-180" : ""}`}
                   />
                 </button>
-                <AnimatePresence>
                   {specOpen && (
-                    <motion.div
-                      initial={{ height: 0, opacity: 0 }}
-                      animate={{ height: "auto", opacity: 1 }}
-                      exit={{ height: 0, opacity: 0 }}
-                      transition={{ duration: 0.2 }}
-                      className="overflow-hidden"
+                    <div
+                      className="animate-in fade-in duration-200 motion-reduce:animate-none overflow-hidden"
                     >
                       <div className="ml-2 pl-3 border-l-2 border-primary/20 space-y-1 py-1">
                         {specGroups.map((group) => (
@@ -309,9 +280,8 @@ const Navbar = () => {
                           </div>
                         ))}
                       </div>
-                    </motion.div>
+                    </div>
                   )}
-                </AnimatePresence>
               </div>
 
               <div className="border-t border-border/40 my-2" />
@@ -324,9 +294,8 @@ const Navbar = () => {
                 </Button>
               </div>
             </div>
-          </motion.div>
+          </div>
         )}
-      </AnimatePresence>
     </nav>
   );
 };

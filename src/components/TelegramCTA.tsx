@@ -1,4 +1,3 @@
-import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { trackCta } from "@/lib/trackCta";
@@ -6,10 +5,7 @@ import { trackCta } from "@/lib/trackCta";
 const TelegramCTA = () => (
   <section className="border-y border-border bg-muted/40" aria-labelledby="first-consultation-heading">
     <div className="max-w-7xl mx-auto px-6 py-10 md:py-12">
-      <motion.div
-        initial={{ opacity: 0, y: 12 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
+      <div
         className="grid gap-7 lg:grid-cols-[1fr_2fr] lg:gap-12"
       >
         <div>
@@ -29,7 +25,7 @@ const TelegramCTA = () => (
             </li>
           ))}
         </ol>
-      </motion.div>
+      </div>
       <div className="mt-8 flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:justify-between border-t border-border pt-6">
         <p className="text-sm text-muted-foreground">После встречи вы сами решите, хотите ли продолжать работу.</p>
         <div className="flex flex-wrap gap-3">
