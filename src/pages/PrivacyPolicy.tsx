@@ -37,7 +37,7 @@ const PrivacyPolicy = () => (
             <li><strong>Контактные данные:</strong> имя, адрес электронной почты, мессенджер — при заполнении форм на Сайте.</li>
             <li><strong>Текст сообщений:</strong> содержание обращений через контактные формы.</li>
             <li><strong>Технические данные:</strong> IP-адрес, тип браузера, страницы посещений, источник перехода — собираются автоматически.</li>
-            <li><strong>Данные аналитики:</strong> информация о взаимодействии с Сайтом через Google Analytics и Яндекс.Метрику.</li>
+            <li><strong>Данные аналитики:</strong> информация о взаимодействии с Сайтом через Google Analytics, Яндекс.Метрику и Microsoft Clarity.</li>
           </ul>
         </section>
 
@@ -61,6 +61,7 @@ const PrivacyPolicy = () => (
           <ul className="list-disc pl-5 mt-1 space-y-1">
             <li>Google Analytics (Google LLC)</li>
             <li>Яндекс.Метрика (ООО «Яндекс»)</li>
+            <li>Microsoft Clarity (Microsoft Corporation)</li>
           </ul>
           <p className="mt-2">
             Meta Pixel отключён на всём Сайте. Сайт не отправляет Meta события консультаций,

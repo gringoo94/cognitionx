@@ -41,16 +41,16 @@ describe("optional analytics loading", () => {
     expect(state.timers[0].delay).toBe(4000);
     expect(state.insertBefore).not.toHaveBeenCalled();
     state.timers[0].callback();
-    expect(state.insertBefore).toHaveBeenCalledTimes(2);
+    expect(state.insertBefore).toHaveBeenCalledTimes(3);
   });
 
   it("loads on first interaction without downloading providers twice", () => {
     const state = setup("complete");
     state.listeners.get("click")!();
-    expect(state.insertBefore).toHaveBeenCalledTimes(2);
+    expect(state.insertBefore).toHaveBeenCalledTimes(3);
     state.timers[0].callback();
     state.window.loadAnalytics();
-    expect(state.insertBefore).toHaveBeenCalledTimes(2);
+    expect(state.insertBefore).toHaveBeenCalledTimes(3);
     expect(state.listeners.size).toBe(0);
   });
 
